@@ -1,6 +1,6 @@
-# Build the lean Debian test candidate
+# Build the Debian package
 
-This is a **test candidate**, not a certified release. Build on **Ubuntu 22.04
+This builds the beta package offered on the [release page](https://github.com/Boobalamurugan/echo-echo/releases/latest). Build on **Ubuntu 22.04
 amd64** for the glibc 2.35 baseline. A bundle built on a newer host must not be
 relabeled as 22.04-compatible. No GPU is needed to build the CPU package. Never
 freeze a developer `.venv`, run the app as root, or publish before the
@@ -48,8 +48,8 @@ result. The default CPU model **is included**; no CUDA libraries or optional GPU
 models are bundled. GPU locks are shipped as small data files for later **opt-in** setup.
 See [architecture.md](architecture.md) for architecture and lock regeneration.
 
-The actual output path is printed by the build. The current candidate revision
-is `1.1.1-14`, defined by `DEBIAN_VERSION` in `scripts/package-deb.py`.
+The actual output path is printed by the build. The current package revision
+is `1.1.1-15`, defined by `DEBIAN_VERSION` in `scripts/package-deb.py`.
 Never package an old `dist/echo-echo`.
 
 ## 2. Verify the exact artifact
@@ -122,6 +122,7 @@ Settings and OS drivers are not changed by installation. Optional GPU runtime an
 models download later only if a compatible NVIDIA GPU is detected and the user opts in. Test microphone, clipboard, tray, hotkeys, offline
 launch, GPU failure/Whistle fallback and uninstall separately on each desktop.
 Record revision, OS, display server, GPU/driver and results; a headless container
-build is not desktop compatibility certification. Candidate `1.1.1-13` (an earlier revision) passed an
-Ubuntu 24.04 container install and offline CPU inference test, **not** a real
-24.04 desktop/microphone/hotkey or NVIDIA GPU test. See [install.md](install.md).
+build is not desktop compatibility certification. Revision `1.1.1-15` passed
+install, offline CPU inference, Ctrl+Alt+V dictation, `toggle`, quit and removal in clean Ubuntu
+22.04, 24.04 and 26.04 containers with a virtual X11 screen and simulated microphone. That is **not** a
+real 22.04 or 24.04 desktop, Wayland or NVIDIA GPU test. See [install.md](install.md).

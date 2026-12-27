@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install Echo Echo on Linux: Ubuntu, X11 and Wayland setup</title>
-<meta name="description" content="Install Echo Echo, the free offline voice typing app, on Ubuntu or another Linux desktop. Covers uv, the Wayland shortcut, GPU models, updates and removal.">
+<meta name="description" content="Install Echo Echo, the free offline voice typing app, on Ubuntu or another Linux desktop. Covers the .deb package, the Wayland shortcut, GPU models, updates and removal.">
 <link rel="canonical" href="https://boobalamurugan.github.io/echo-echo/install/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="theme-color" content="#a3ff12">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Echo Echo">
 <meta property="og:title" content="Install Echo Echo on Linux: Ubuntu, X11 and Wayland setup">
-<meta property="og:description" content="Install Echo Echo, the free offline voice typing app, on Ubuntu or another Linux desktop. Covers uv, the Wayland shortcut, GPU models, updates and removal.">
+<meta property="og:description" content="Install Echo Echo, the free offline voice typing app, on Ubuntu or another Linux desktop. Covers the .deb package, the Wayland shortcut, GPU models, updates and removal.">
 <meta property="og:url" content="https://boobalamurugan.github.io/echo-echo/install/">
 <meta property="og:image" content="https://boobalamurugan.github.io/echo-echo/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
   {
    "@type": "TechArticle",
    "headline": "Install Echo Echo on Linux: Ubuntu, X11 and Wayland setup",
-   "description": "Install Echo Echo, the free offline voice typing app, on Ubuntu or another Linux desktop. Covers uv, the Wayland shortcut, GPU models, updates and removal.",
+   "description": "Install Echo Echo, the free offline voice typing app, on Ubuntu or another Linux desktop. Covers the .deb package, the Wayland shortcut, GPU models, updates and removal.",
    "url": "https://boobalamurugan.github.io/echo-echo/install/",
    "inLanguage": "en",
    "datePublished": "2026-12-27",
@@ -82,7 +82,15 @@
 </header>
 <main id="main" class="section doc">
 <div class="wrap">
-<h2>Install from source</h2>
+<h2 id="package">Install the package</h2>
+<p>This is the easiest way. You need Ubuntu 22.04 or later on a 64-bit Intel or AMD PC. The package is in beta.</p>
+<p><a class="button solid" href="https://github.com/Boobalamurugan/echo-echo/releases/latest/download/EchoEcho-linux-amd64.deb">Download for Ubuntu (.deb)</a></p>
+<p>When the download finishes, open a terminal and install it:</p>
+<div class="cmd"><pre><code>cd ~/Downloads
+sudo apt install ./EchoEcho-linux-amd64.deb</code></pre><button type="button" hidden>Copy</button></div>
+<p>Start Echo Echo from your app menu. The speech model is included, so it works offline from the start. On Wayland, <a href="#wayland">add the shortcut</a> as well.</p>
+<p>To check the download, compare its SHA-256 hash with the one on the <a href="https://github.com/Boobalamurugan/echo-echo/releases/latest">release page</a>.</p>
+<h2 id="source">Install from source</h2>
 <p>On Ubuntu and other Debian-based systems, install the audio and display libraries, then <a href="https://docs.astral.sh/uv/">uv</a>, which provides the right Python version.</p>
 <div class="cmd"><pre><code>sudo apt install build-essential git libportaudio2 libxcb-cursor0
 curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre><button type="button" hidden>Copy</button></div>
@@ -101,14 +109,15 @@ cd echo-echo
 <li>Press Ctrl+V in the app where you want the text.</li>
 </ol>
 <h2 id="wayland">Set up the shortcut on Wayland</h2>
-<p>Recent Ubuntu releases use Wayland by default, and Wayland does not let apps listen for global shortcuts. Your desktop runs the command instead. On GNOME, the installer offers to set this up. To add it yourself:</p>
+<p>Recent Ubuntu releases use Wayland by default, and Wayland does not let apps listen for global shortcuts. Your desktop runs the command instead. On GNOME, the source installer offers to set this up. To add it yourself:</p>
 <ol class="list">
 <li>Open Settings, then Keyboard, then View and Customize Shortcuts, then Custom Shortcuts.</li>
 <li>Add a shortcut named Echo Echo.</li>
-<li>Set the command to the one below, with your own user name.</li>
+<li>Set the command to the one below.</li>
 <li>Press Ctrl+Alt+V as the key combination.</li>
 </ol>
-<div class="cmd"><pre><code>/home/YOUR_NAME/.local/bin/echo-echo toggle</code></pre><button type="button" hidden>Copy</button></div>
+<div class="cmd"><pre><code>/usr/bin/echo-echo toggle</code></pre><button type="button" hidden>Copy</button></div>
+<p>If you installed from source, use <code>/home/YOUR_NAME/.local/bin/echo-echo toggle</code> with your own user name.</p>
 <p>Echo Echo must already be running. On Wayland it copies the text and you paste it yourself; it does not type into other windows.</p>
 <h2 id="gpu">Use an NVIDIA GPU</h2>
 <p>This is optional. GPU models need an NVIDIA card with compute capability 7.5 or newer and driver 580 or newer. Open Models, choose a Whisper model and select Download. Echo Echo asks before it downloads the GPU runtime, which takes several GB, and keeps it separate from your system Python and drivers.</p>
@@ -118,11 +127,13 @@ cd echo-echo
 <h3>The shortcut does nothing</h3>
 <p>On Wayland, add the desktop shortcut described above. On X11, another app may already use Ctrl+Alt+V, so choose a different combination in Settings, then Shortcuts.</p>
 <h3>The app does not start</h3>
-<p>Run <code>uv run echo-echo</code> in the project folder and read the message. Logs are in <code>~/.local/state/echo/logs/</code>. If you <a href="https://github.com/Boobalamurugan/echo-echo/issues">report a problem</a>, leave out private recordings and transcripts.</p>
+<p>Run <code>/usr/bin/echo-echo --foreground</code>, or <code>uv run echo-echo</code> in the project folder if you installed from source, and read the message. Logs are in <code>~/.local/state/echo/logs/</code>. If you <a href="https://github.com/Boobalamurugan/echo-echo/issues">report a problem</a>, leave out private recordings and transcripts.</p>
 <h2 id="update">Update or remove Echo Echo</h2>
-<p>To update, quit the app and run this in the project folder:</p>
+<p>Quit the app first. If you used the package, download the new one and install it the same way. To remove it, run:</p>
+<div class="cmd"><pre><code>sudo apt remove echo-echo</code></pre><button type="button" hidden>Copy</button></div>
+<p>If you installed from source, update it in the project folder:</p>
 <div class="cmd"><pre><code>git pull &amp;&amp; uv sync</code></pre><button type="button" hidden>Copy</button></div>
-<p>To remove it, quit the app and run the uninstaller, then delete the project folder.</p>
+<p>To remove a source install, run the uninstaller, then delete the project folder.</p>
 <div class="cmd"><pre><code>./scripts/uninstall-linux-user.sh</code></pre><button type="button" hidden>Copy</button></div>
 <p>Your settings stay in <code>~/.config/echo/</code>, and your recordings and history stay in <code>~/.local/share/echo/</code>. Delete those folders if you no longer need them.</p>
 </div>

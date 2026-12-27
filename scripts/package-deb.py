@@ -95,7 +95,7 @@ def build(bundle: Path, output: Path):
         'libxcb-render-util0, libxcb-xinerama0, libxcb-xkb1, libxkbcommon0, '
         'libxkbcommon-x11-0, libxcomposite1, libxdamage1, libxfixes3, libxrandr2, '
         'libxtst6, libxi6, libdrm2, libgbm1, libgl1, libegl1, libfontconfig1, '
-        'libfreetype6, libcups2 | libcups2t64, libpango-1.0-0, libcairo2')
+        'libwayland-cursor0, libwayland-egl1, libfreetype6, libcups2 | libcups2t64, libpango-1.0-0, libcairo2')
     (control / 'control').write_text(f'''Package: echo-echo
 Version: {DEBIAN_VERSION}
 Section: utils

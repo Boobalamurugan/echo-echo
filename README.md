@@ -41,7 +41,18 @@ There is no account, no telemetry and no server. The internet is only needed to 
 
 ## Install
 
-These commands are for Ubuntu and other Debian-based systems.
+**[Download the .deb package](https://github.com/Boobalamurugan/echo-echo/releases/latest/download/EchoEcho-linux-amd64.deb)** for Ubuntu 22.04 or later on a 64-bit Intel or AMD PC. The speech model is included. Then install it:
+
+```sh
+cd ~/Downloads
+sudo apt install ./EchoEcho-linux-amd64.deb
+```
+
+Open **Echo Echo** from your app menu. When the sidebar says **Ready**, start dictating.
+
+**On Wayland**, which recent Ubuntu versions use by default, apps cannot listen for global shortcuts. Bind a key to `/usr/bin/echo-echo toggle` in your keyboard settings.
+
+### Install from source
 
 ```sh
 sudo apt install build-essential git libportaudio2 libxcb-cursor0
@@ -59,7 +70,7 @@ echo-echo
 
 The first launch downloads the Whistle model. When the sidebar says **Ready**, start dictating.
 
-**On Wayland**, apps cannot listen for global shortcuts. The installer offers to add one on GNOME. On other desktops, bind a key to `~/.local/bin/echo-echo toggle` in your keyboard settings.
+On GNOME with Wayland, the installer offers to add the shortcut for you. On other Wayland desktops, bind a key to `~/.local/bin/echo-echo toggle` in your keyboard settings.
 
 The [install guide](docs/install.md) covers GPU setup, troubleshooting, updates and removal.
 
@@ -69,8 +80,9 @@ Echo Echo is in beta.
 
 | | Status |
 |---|---|
-| Ubuntu, from source | Works |
-| Debian package (`.deb`) | Being tested, [build it yourself](docs/build-deb.md) |
+| Ubuntu 26.04 | Works, used on a real desktop |
+| Ubuntu 22.04 and 24.04 | Package tested on clean systems with a virtual screen and microphone, not yet on real desktops |
+| Debian package (`.deb`) | Beta, [download it](https://github.com/Boobalamurugan/echo-echo/releases/latest) or [build it yourself](docs/build-deb.md) |
 | Other Linux desktops | Should work, not tested |
 | Windows and macOS | Not supported yet |
 

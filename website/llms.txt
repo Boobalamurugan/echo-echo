@@ -7,6 +7,7 @@
 - Default model: Whistle, about 17 MB, runs on the CPU. Languages: English, German, French, Spanish, Italian, Dutch, Polish.
 - Optional models: OpenAI Whisper on NVIDIA GPUs (driver 580+, compute capability 7.5+).
 - Network use: only to download models or the optional GPU runtime. No telemetry, no account.
+- Install: .deb package (beta) for Ubuntu 22.04 or later, amd64, or from source. Download: https://github.com/Boobalamurugan/echo-echo/releases/latest/download/EchoEcho-linux-amd64.deb
 - Price: free. License: MIT.
 - Author: Boobalamurugan S
 - Not related to the Amazon Echo. The name is a fan tribute to a Ben 10 character; the project is not affiliated with Ben 10 or Cartoon Network.
@@ -14,7 +15,7 @@
 ## Pages
 
 - [Home](https://boobalamurugan.github.io/echo-echo/): features, privacy comparison, models and questions
-- [Install guide](https://boobalamurugan.github.io/echo-echo/install/): setup, Wayland shortcut, GPU, troubleshooting
+- [Install guide](https://boobalamurugan.github.io/echo-echo/install/): package and source setup, Wayland shortcut, GPU, troubleshooting
 - [Source code](https://github.com/Boobalamurugan/echo-echo): README, documentation and issues
 
 ## Questions

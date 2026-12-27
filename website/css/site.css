@@ -128,6 +128,7 @@ thead .theirs{padding-top:1rem}
 .steps li::before{content:counter(s);grid-row:1/9;font-size:2.6rem;font-weight:800;font-stretch:120%;line-height:1;color:var(--lime)}
 .steps li>*{grid-column:2}
 .steps p{margin-top:.4rem}
+.steps .button{justify-self:start;margin-top:1rem}
 .cmd{position:relative;margin-top:1rem;border:1px solid var(--line);border-radius:12px;background:#0b100c;color:var(--fog)}
 .cmd pre{margin:0;padding:1.1rem 6rem 1.1rem 1.25rem;overflow-x:auto;font-size:.95rem;line-height:1.7;tab-size:2}
 .cmd button{position:absolute;top:.6rem;right:.6rem;min-height:2.4rem;padding:.3rem .85rem;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fog);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
