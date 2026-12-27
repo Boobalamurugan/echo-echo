@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://boobalamurugan.github.io/echo-echo/sitemap.xml

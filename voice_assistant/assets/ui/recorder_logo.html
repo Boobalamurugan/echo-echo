@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<style>
+html,body { margin:0; width:100%; height:100%; overflow:hidden; background:transparent; }
+.watch { position:absolute; inset:1px; border:1px solid #648449; border-radius:50%; background:#050805; overflow:hidden; box-sizing:border-box; }
+canvas { width:100%; height:100%; opacity:.55; transition:opacity 180ms ease-out; }
+@media(prefers-reduced-motion:reduce) { canvas { transition:none; } }
+</style></head><body><div class="watch" aria-label="Echo Echo voice indicator"><canvas width="160" height="160"></canvas></div>
+<script>
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+function setVoiceLevel(level,listening,reducedMotion) {
+  level=Math.max(0,Math.min(1,level));
+  canvas.style.transition=reducedMotion?'none':'opacity 180ms ease-out';
+  canvas.style.opacity=listening ? .6+.4*level : .55;
+  ctx.clearRect(0,0,160,160);
+  // The watch's hourglass mark is built here, not loaded from an SVG or image.
+  ctx.beginPath(); ctx.moveTo(31,34); ctx.quadraticCurveTo(80,-2,129,34);
+  ctx.lineTo(97,80); ctx.lineTo(129,126); ctx.quadraticCurveTo(80,162,31,126);
+  ctx.lineTo(63,80); ctx.closePath(); ctx.save(); ctx.clip();
+  const glow=ctx.createRadialGradient(80,80,0,80,80,95);
+  glow.addColorStop(0,listening?'#d8edbe':'#a3d977');
+  glow.addColorStop(Math.min(.85,.15+level*.7),'#a3d977');
+  glow.addColorStop(1,'#486234');
+  ctx.fillStyle=glow; ctx.fillRect(0,0,160,160); ctx.restore();
+}
+setVoiceLevel(0,false,false);
+</script></body></html>

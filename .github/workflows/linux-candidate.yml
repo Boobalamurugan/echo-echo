@@ -1,0 +1,18 @@
+name: Linux candidate (no publication)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build Ubuntu 22.04 baseline environment
+        run: docker build --tag echo-linux-builder --file packaging/linux/Dockerfile .
+      - name: Record image provenance
+        run: docker image inspect echo-linux-builder --format '{{.Id}}'
+      - name: Test and build single-baseline Debian candidate
+        run: docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e UV_PYTHON_INSTALL_DIR=/workspace/build/uv-python -e UV_CACHE_DIR=/workspace/build/uv-cache -v "$PWD:/workspace" echo-linux-builder
+      # No artifact upload or release publication: explicit approval is required.

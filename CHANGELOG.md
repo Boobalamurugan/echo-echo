@@ -1,0 +1,14 @@
+# Changelog
+
+## 1.1.1
+
+First public version.
+
+- Dictation from any app with a global shortcut and a floating recorder
+- Whistle as the default CPU model, about 17 MB
+- Optional OpenAI Whisper models on NVIDIA GPUs, installed separately on request
+- Control Center with Home, History, Library, Models and Settings
+- Searchable local history with replay, export and automatic deletion
+- WAV file transcription
+- Light and dark themes
+- Speech model isolated in its own process

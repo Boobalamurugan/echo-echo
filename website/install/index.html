@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Echo Echo on Linux: Ubuntu, X11 and Wayland setup</title>
+<meta name="description" content="Install Echo Echo, the free offline voice typing app, on Ubuntu or another Linux desktop. Covers uv, the Wayland shortcut, GPU models, updates and removal.">
+<link rel="canonical" href="https://boobalamurugan.github.io/echo-echo/install/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#a3ff12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Echo Echo">
+<meta property="og:title" content="Install Echo Echo on Linux: Ubuntu, X11 and Wayland setup">
+<meta property="og:description" content="Install Echo Echo, the free offline voice typing app, on Ubuntu or another Linux desktop. Covers uv, the Wayland shortcut, GPU models, updates and removal.">
+<meta property="og:url" content="https://boobalamurugan.github.io/echo-echo/install/">
+<meta property="og:image" content="https://boobalamurugan.github.io/echo-echo/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Echo Echo: voice typing for Linux that stays on your laptop">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "Install Echo Echo on Linux: Ubuntu, X11 and Wayland setup",
+   "description": "Install Echo Echo, the free offline voice typing app, on Ubuntu or another Linux desktop. Covers uv, the Wayland shortcut, GPU models, updates and removal.",
+   "url": "https://boobalamurugan.github.io/echo-echo/install/",
+   "inLanguage": "en",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-27",
+   "author": {
+    "@type": "Person",
+    "@id": "https://boobalamurugan.github.io/echo-echo/#author",
+    "name": "Boobalamurugan S",
+    "url": "https://github.com/Boobalamurugan"
+   },
+   "about": {
+    "@id": "https://boobalamurugan.github.io/echo-echo/#app"
+   },
+   "image": "https://boobalamurugan.github.io/echo-echo/assets/img/og.png"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Echo Echo",
+     "item": "https://boobalamurugan.github.io/echo-echo/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Install",
+     "item": "https://boobalamurugan.github.io/echo-echo/install/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="doc-head">
+<nav class="nav wrap" aria-label="Main">
+<a class="brand" href="../"><img src="../assets/img/icon.svg" alt="" width="34" height="34">Echo Echo</a>
+<a href="../#tour">Features</a>
+<a href="../#privacy">Privacy</a>
+<a href="../#questions">Questions</a>
+<a class="keep" href="../install/">Install</a>
+<a class="keep" href="https://github.com/Boobalamurugan/echo-echo">GitHub</a>
+</nav>
+<div class="wrap"><h1>Install Echo&nbsp;Echo on Linux</h1>
+<p class="lede">You need a 64-bit Linux desktop, a microphone and an internet connection for the first setup. After that, dictation works offline.</p></div>
+</header>
+<main id="main" class="section doc">
+<div class="wrap">
+<h2>Install from source</h2>
+<p>On Ubuntu and other Debian-based systems, install the audio and display libraries, then <a href="https://docs.astral.sh/uv/">uv</a>, which provides the right Python version.</p>
+<div class="cmd"><pre><code>sudo apt install build-essential git libportaudio2 libxcb-cursor0
+curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre><button type="button" hidden>Copy</button></div>
+<p>Open a new terminal so that <code>uv</code> is found, then download Echo Echo and run its installer. It adds an <code>echo-echo</code> command and an entry in your app menu, and it does not need sudo. Keep the folder, because the app runs from it.</p>
+<div class="cmd"><pre><code>git clone https://github.com/Boobalamurugan/echo-echo.git
+cd echo-echo
+./scripts/install-linux-user.sh</code></pre><button type="button" hidden>Copy</button></div>
+<p>Start Echo Echo from the app menu or the terminal. If the command is not found, log out and back in. The first launch downloads the Whistle speech model, about 17 MB, and checks its SHA-256 hash.</p>
+<div class="cmd"><pre><code>echo-echo</code></pre><button type="button" hidden>Copy</button></div>
+<h2 id="first">Make your first dictation</h2>
+<ol class="list">
+<li>On Home, choose your microphone and select Test microphone.</li>
+<li>Wait until the sidebar says Ready.</li>
+<li>Press Ctrl+Alt+V, or click the badge, and speak.</li>
+<li>Press the shortcut again to stop. The text is copied to your clipboard.</li>
+<li>Press Ctrl+V in the app where you want the text.</li>
+</ol>
+<h2 id="wayland">Set up the shortcut on Wayland</h2>
+<p>Recent Ubuntu releases use Wayland by default, and Wayland does not let apps listen for global shortcuts. Your desktop runs the command instead. On GNOME, the installer offers to set this up. To add it yourself:</p>
+<ol class="list">
+<li>Open Settings, then Keyboard, then View and Customize Shortcuts, then Custom Shortcuts.</li>
+<li>Add a shortcut named Echo Echo.</li>
+<li>Set the command to the one below, with your own user name.</li>
+<li>Press Ctrl+Alt+V as the key combination.</li>
+</ol>
+<div class="cmd"><pre><code>/home/YOUR_NAME/.local/bin/echo-echo toggle</code></pre><button type="button" hidden>Copy</button></div>
+<p>Echo Echo must already be running. On Wayland it copies the text and you paste it yourself; it does not type into other windows.</p>
+<h2 id="gpu">Use an NVIDIA GPU</h2>
+<p>This is optional. GPU models need an NVIDIA card with compute capability 7.5 or newer and driver 580 or newer. Open Models, choose a Whisper model and select Download. Echo Echo asks before it downloads the GPU runtime, which takes several GB, and keeps it separate from your system Python and drivers.</p>
+<h2 id="problems">Fix common problems</h2>
+<h3>No microphone levels</h3>
+<p>Check the input device in your system sound settings, then choose the same device on Home. Reconnecting a microphone can change its position in the list.</p>
+<h3>The shortcut does nothing</h3>
+<p>On Wayland, add the desktop shortcut described above. On X11, another app may already use Ctrl+Alt+V, so choose a different combination in Settings, then Shortcuts.</p>
+<h3>The app does not start</h3>
+<p>Run <code>uv run echo-echo</code> in the project folder and read the message. Logs are in <code>~/.local/state/echo/logs/</code>. If you <a href="https://github.com/Boobalamurugan/echo-echo/issues">report a problem</a>, leave out private recordings and transcripts.</p>
+<h2 id="update">Update or remove Echo Echo</h2>
+<p>To update, quit the app and run this in the project folder:</p>
+<div class="cmd"><pre><code>git pull &amp;&amp; uv sync</code></pre><button type="button" hidden>Copy</button></div>
+<p>To remove it, quit the app and run the uninstaller, then delete the project folder.</p>
+<div class="cmd"><pre><code>./scripts/uninstall-linux-user.sh</code></pre><button type="button" hidden>Copy</button></div>
+<p>Your settings stay in <code>~/.config/echo/</code>, and your recordings and history stay in <code>~/.local/share/echo/</code>. Delete those folders if you no longer need them.</p>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap foot-grid">
+<div>
+<h2>Why the name?</h2>
+<p>Echo Echo is an alien from Ben 10, a show I grew up with. The name is a small tribute to that childhood.</p>
+<small>This is a fan tribute. Echo Echo is not affiliated with or endorsed by Ben 10, Cartoon Network or Warner Bros. Discovery.</small>
+</div>
+<ul>
+<li><a href="../install/">Install guide</a></li>
+<li><a href="../#tour">Features</a></li>
+<li><a href="../#privacy">Privacy</a></li>
+<li><a href="../#questions">Questions</a></li>
+</ul>
+<ul>
+<li><a href="https://github.com/Boobalamurugan/echo-echo">Source code</a></li>
+<li><a href="https://github.com/Boobalamurugan/echo-echo/issues">Report a problem</a></li>
+<li><a href="https://github.com/Boobalamurugan/echo-echo/blob/main/CONTRIBUTING.md">Contribute</a></li>
+<li><a href="https://github.com/Boobalamurugan/echo-echo/blob/main/LICENSE">MIT license</a></li>
+</ul>
+</div>
+<div class="echo" aria-hidden="true"><span>Echo Echo</span><span>Echo Echo</span><span>Echo Echo</span><span>Echo Echo</span></div>
+</footer>
+
+<script src="../js/site.js" defer></script>
+</body>
+</html>

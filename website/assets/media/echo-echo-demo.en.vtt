@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.133 --> 00:00:01.873
+Stop typing. Start talking.
+
+2
+00:00:02.800 --> 00:00:06.956
+Most dictation apps charge up to twenty dollars a month, and send your voice to the cloud.
+
+3
+00:00:08.033 --> 00:00:09.184
+Meet Echo Echo.
+
+4
+00:00:10.733 --> 00:00:13.339
+Press one shortcut, in any app, and just talk.
+
+5
+00:00:16.900 --> 00:00:19.986
+It transcribes on your machine and copies the text, ready to paste.
+
+6
+00:00:21.600 --> 00:00:24.628
+Every dictation is saved and searchable, on your computer.
+
+7
+00:00:25.767 --> 00:00:28.581
+Already have recordings? Turn them into text, fully offline.
+
+8
+00:00:29.933 --> 00:00:33.119
+It ships with Whistle, a tiny model that runs right on your CPU.
+
+9
+00:00:34.033 --> 00:00:36.421
+You can also plug in other open speech models.
+
+10
+00:00:37.767 --> 00:00:41.993
+Got an NVIDIA GPU? Auto mode uses it, and falls back to CPU when it can't.
+
+11
+00:00:44.033 --> 00:00:47.093
+No telemetry. No uploads. You decide what's kept.
+
+12
+00:00:51.333 --> 00:00:58.052
+Why the name? Echo Echo is an alien from Ben 10, a show I grew up with. The name is a small tribute to that childhood.
+
+13
+00:00:59.167 --> 00:01:01.897
+Echo Echo is open source, and the code is on GitHub.

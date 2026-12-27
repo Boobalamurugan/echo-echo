@@ -1,0 +1,43 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you expected instead. Leave out private recordings and transcripts.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open ...\n2. Press ..."
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Distribution and desktop
+      placeholder: Ubuntu 24.04, GNOME 46
+    validations:
+      required: true
+  - type: dropdown
+    id: display
+    attributes:
+      label: Display server
+      options: [Wayland, X11, Not sure]
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Speech engine
+      options: [Whistle on CPU, Whisper on GPU, Not sure]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: From ~/.local/state/echo/logs/voice_assistant.log
+      render: text

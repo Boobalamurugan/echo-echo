@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo Echo: private voice typing for Linux, free and open source</title>
+<meta name="description" content="Press a shortcut, speak, and paste. Echo Echo turns speech into text on your own Linux computer, with no cloud, account or subscription. MIT licensed.">
+<link rel="canonical" href="https://boobalamurugan.github.io/echo-echo/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#a3ff12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Echo Echo">
+<meta property="og:title" content="Echo Echo: private voice typing for Linux, free and open source">
+<meta property="og:description" content="Press a shortcut, speak, and paste. Echo Echo turns speech into text on your own Linux computer, with no cloud, account or subscription. MIT licensed.">
+<meta property="og:url" content="https://boobalamurugan.github.io/echo-echo/">
+<meta property="og:image" content="https://boobalamurugan.github.io/echo-echo/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Echo Echo: voice typing for Linux that stays on your laptop">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://boobalamurugan.github.io/echo-echo/#site",
+   "name": "Echo Echo",
+   "url": "https://boobalamurugan.github.io/echo-echo/",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://boobalamurugan.github.io/echo-echo/#author"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://boobalamurugan.github.io/echo-echo/#author",
+   "name": "Boobalamurugan S",
+   "url": "https://github.com/Boobalamurugan"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://boobalamurugan.github.io/echo-echo/#app",
+   "name": "Echo Echo",
+   "alternateName": [
+    "Echo Echo dictation",
+    "echo-echo"
+   ],
+   "url": "https://boobalamurugan.github.io/echo-echo/",
+   "description": "Free, open-source voice typing app for the Linux desktop that transcribes speech locally.",
+   "applicationCategory": "UtilitiesApplication",
+   "applicationSubCategory": "Speech to text",
+   "operatingSystem": "Linux",
+   "softwareVersion": "1.1.1",
+   "isAccessibleForFree": true,
+   "license": "https://github.com/Boobalamurugan/echo-echo/blob/main/LICENSE",
+   "downloadUrl": "https://boobalamurugan.github.io/echo-echo/install/",
+   "screenshot": "https://boobalamurugan.github.io/echo-echo/assets/img/home-dark.webp",
+   "image": "https://boobalamurugan.github.io/echo-echo/assets/img/og.png",
+   "sameAs": [
+    "https://github.com/Boobalamurugan/echo-echo"
+   ],
+   "author": {
+    "@id": "https://boobalamurugan.github.io/echo-echo/#author"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "featureList": [
+    "On-device speech recognition",
+    "Global shortcut and floating recorder",
+    "Automatic copy to clipboard",
+    "Searchable local history",
+    "WAV file transcription",
+    "Optional NVIDIA GPU acceleration with OpenAI Whisper"
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "echo-echo",
+   "codeRepository": "https://github.com/Boobalamurugan/echo-echo",
+   "programmingLanguage": "Python",
+   "license": "https://spdx.org/licenses/MIT",
+   "author": {
+    "@id": "https://boobalamurugan.github.io/echo-echo/#author"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Echo Echo demo: local voice typing for Linux",
+   "description": "A one-minute tour of Echo Echo: the shortcut, the recorder, history, file transcription, models and privacy settings.",
+   "thumbnailUrl": "https://boobalamurugan.github.io/echo-echo/assets/img/video-poster.webp",
+   "contentUrl": "https://boobalamurugan.github.io/echo-echo/assets/media/echo-echo-demo.mp4",
+   "uploadDate": "2026-12-27T00:00:00+05:30",
+   "duration": "PT1M5S"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is Echo Echo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Echo Echo is a free, open-source voice typing app for the Linux desktop. You press a shortcut, speak, and press it again. The speech is transcribed on your own computer and the text is copied to your clipboard, ready to paste into any app."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Echo Echo send my voice to the cloud?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Speech recognition runs locally, and the app has no telemetry. It connects to the internet only to download speech models or the optional GPU runtime. After the model is on disk, dictation works with no network connection."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need a graphics card?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The default model, Whistle, is about 17 MB and runs on the CPU. If you have a supported NVIDIA GPU, you can download OpenAI Whisper models from inside the app and run those instead."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which languages can I dictate in?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Whistle supports English, German, French, Spanish, Italian, Dutch and Polish. For other languages, use a Whisper model on an NVIDIA GPU."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work on Wayland?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, with one extra step. Wayland does not let apps listen for global shortcuts, so you add a keyboard shortcut in your desktop settings that runs the command echo-echo toggle. On X11, Ctrl+Alt+V works straight away."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a Windows or macOS version?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not yet. Echo Echo currently supports the Linux desktop only. It is developed and tested on Ubuntu."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does Echo Echo cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nothing. There is no account, subscription or word limit. The source code is available under the MIT license."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can it transcribe audio files I already have?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Library page transcribes WAV files on your computer. Files need to be mono at 16 kHz for now."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+<nav class="nav wrap" aria-label="Main">
+<a class="brand" href="./"><img src="assets/img/icon.svg" alt="" width="34" height="34">Echo Echo</a>
+<a href="#tour">Features</a>
+<a href="#privacy">Privacy</a>
+<a href="#questions">Questions</a>
+<a class="keep" href="install/">Install</a>
+<a class="keep" href="https://github.com/Boobalamurugan/echo-echo">GitHub</a>
+</nav>
+<div class="wrap">
+<div class="pitch">
+<h1>Voice typing for Linux that stays on your laptop.</h1>
+<p class="lede">Echo Echo is a free, open-source dictation app. Press a shortcut, speak, and paste the text into any app. Your voice is never uploaded.</p>
+<div class="actions">
+<a class="button solid" href="install/">Install Echo Echo</a>
+<a class="button" href="https://github.com/Boobalamurugan/echo-echo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.08 0 4.42-2.7 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>View the source</a>
+</div>
+</div>
+<div class="stage">
+<svg class="rings" viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="190"/><circle cx="500" cy="500" r="260"/><circle cx="500" cy="500" r="330"/><circle cx="500" cy="500" r="400"/><circle cx="500" cy="500" r="470"/></svg>
+<div class="desk" role="group" aria-label="Simulated dictation preview">
+<div class="bar"><span>standup-notes.md</span><span>Simulated preview, no microphone used</span></div>
+<div class="page">
+<p class="dim">Standup, Tuesday</p>
+<p><span data-text>Hey team, quick update: the build is green on all three branches. I will write the release notes after lunch and send them around for review.</span><span class="caret" aria-hidden="true"></span></p>
+</div>
+<div class="dock">
+<button class="keys" type="button" aria-label="Play the dictation preview"><span>Press</span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>V</kbd><span>to try it</span></button>
+<div class="pill" aria-hidden="true"><img src="assets/img/icon.svg" alt="" width="34" height="34"><span class="wave"><i style="--h:0.3;animation-delay:-0.1s"></i><i style="--h:0.55;animation-delay:-0.5s"></i><i style="--h:0.4;animation-delay:-0.3s"></i><i style="--h:0.8;animation-delay:-0.7s"></i><i style="--h:1;animation-delay:-0.2s"></i><i style="--h:0.65;animation-delay:-0.6s"></i><i style="--h:0.9;animation-delay:-0.4s"></i><i style="--h:0.5;animation-delay:-0.8s"></i><i style="--h:0.75;animation-delay:-0.15s"></i><i style="--h:1;animation-delay:-0.55s"></i><i style="--h:0.6;animation-delay:-0.35s"></i><i style="--h:0.35;animation-delay:-0.65s"></i><i style="--h:0.5;animation-delay:-0.25s"></i></span><span data-time>0:00</span><span class="stop"></span></div>
+</div>
+<span class="sr" role="status" data-state></span>
+</div>
+</div>
+</div>
+</header>
+<main id="main">
+<section class="section dark" id="tour">
+<div class="wrap">
+<div class="tour-head">
+<h2>One shortcut in front, a full app behind it</h2>
+<p>Most of the time you only see the recorder. The Control Center is there when you want to find something you said, transcribe a file or change the model.</p>
+</div>
+<div class="tour">
+<div class="tabs" role="tablist" aria-label="Echo Echo screens">
+<button role="tab" type="button" id="t0" aria-controls="p0">Home</button><button role="tab" type="button" id="t1" aria-controls="p1">Recording</button><button role="tab" type="button" id="t2" aria-controls="p2">History</button><button role="tab" type="button" id="t3" aria-controls="p3">Library</button><button role="tab" type="button" id="t4" aria-controls="p4">Models</button><button role="tab" type="button" id="t5" aria-controls="p5">Privacy settings</button>
+</div>
+<div>
+<div class="panel" role="tabpanel" id="p0" aria-labelledby="t0"><img src="assets/img/home-dark.webp" srcset="assets/img/home-dark-840.webp 840w, assets/img/home-dark.webp 1680w" sizes="(max-width: 62rem) 92vw, 960px" width="1680" height="1140" loading="lazy" decoding="async" alt="Echo Echo Home page with the record badge, the latest transcription and microphone settings"><p>Click the badge or press the shortcut. When you stop, the text appears here and is already on your clipboard.</p></div><div class="panel" role="tabpanel" id="p1" aria-labelledby="t1"><img src="assets/img/recording-dark.webp" srcset="assets/img/recording-dark-840.webp 840w, assets/img/recording-dark.webp 1680w" sizes="(max-width: 62rem) 92vw, 960px" width="1680" height="1140" loading="lazy" decoding="async" alt="Echo Echo Home page while listening, with Stop recording and Cancel buttons"><p>A small recorder also floats above whatever app you are using, so you never have to switch windows.</p></div><div class="panel" role="tabpanel" id="p2" aria-labelledby="t2"><img src="assets/img/history-dark.webp" srcset="assets/img/history-dark-840.webp 840w, assets/img/history-dark.webp 1680w" sizes="(max-width: 62rem) 92vw, 960px" width="1680" height="1140" loading="lazy" decoding="async" alt="Echo Echo History page listing dictations from today and yesterday with a search field"><p>Search past dictations, copy them again, replay the audio or export a text file. Recordings are deleted after 24 hours unless you change it.</p></div><div class="panel" role="tabpanel" id="p3" aria-labelledby="t3"><img src="assets/img/library-dark.webp" srcset="assets/img/library-dark-840.webp 840w, assets/img/library-dark.webp 1680w" sizes="(max-width: 62rem) 92vw, 960px" width="1680" height="1140" loading="lazy" decoding="async" alt="Echo Echo Library page transcribing WAV files"><p>Add WAV recordings you already have and transcribe them offline.</p></div><div class="panel" role="tabpanel" id="p4" aria-labelledby="t4"><img src="assets/img/models-dark.webp" srcset="assets/img/models-dark-840.webp 840w, assets/img/models-dark.webp 1680w" sizes="(max-width: 62rem) 92vw, 960px" width="1680" height="1140" loading="lazy" decoding="async" alt="Echo Echo Models page with Whistle active and Whisper models available to download"><p>Start with Whistle on the CPU. Download a Whisper model when you want to use your NVIDIA GPU.</p></div><div class="panel" role="tabpanel" id="p5" aria-labelledby="t5"><img src="assets/img/settings-privacy-dark.webp" srcset="assets/img/settings-privacy-dark-840.webp 840w, assets/img/settings-privacy-dark.webp 1680w" sizes="(max-width: 62rem) 92vw, 960px" width="1680" height="1140" loading="lazy" decoding="async" alt="Echo Echo Privacy settings with recording retention set to 24 hours"><p>Choose how long recordings are kept, or open the folder and look at the files yourself.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="privacy">
+<div class="wrap">
+<h2>Nothing you say leaves the computer</h2>
+<p class="lede">The speech model runs as a process on your machine. There is no Echo Echo server to send audio to, and the app collects no telemetry.</p>
+<div class="scroll compare">
+<table>
+<thead><tr><td></td><th scope="col" class="ours">Echo Echo</th><th scope="col" class="theirs">Typical cloud dictation app</th></tr></thead>
+<tbody>
+<tr><th scope="row">Your voice</th><td class="ours" data-l="Echo Echo">Transcribed on your computer</td><td class="theirs" data-l="Cloud apps">Uploaded to a server for transcription</td></tr><tr><th scope="row">Your text</th><td class="ours" data-l="Echo Echo">Saved on your disk, searchable, deleted when you say</td><td class="theirs" data-l="Cloud apps">Handled under the provider’s policy</td></tr><tr><th scope="row">Internet</th><td class="ours" data-l="Echo Echo">Needed once, to download a model</td><td class="theirs" data-l="Cloud apps">Needed whenever you dictate</td></tr><tr><th scope="row">Account</th><td class="ours" data-l="Echo Echo">None</td><td class="theirs" data-l="Cloud apps">Usually required</td></tr><tr><th scope="row">Price</th><td class="ours" data-l="Echo Echo">Free, with no word limit</td><td class="theirs" data-l="Cloud apps">Often $15 to $20 a month for unlimited use</td></tr><tr><th scope="row">Source code</th><td class="ours" data-l="Echo Echo">Open, under the MIT license</td><td class="theirs" data-l="Cloud apps">Usually closed</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="section film" id="demo">
+<div class="wrap">
+<h2>See it in one minute</h2>
+<figure>
+<video controls preload="none" playsinline width="1280" height="720" poster="assets/img/video-poster.webp" aria-label="Echo Echo demo video">
+<source src="assets/media/echo-echo-demo.mp4" type="video/mp4">
+<track kind="captions" src="assets/media/echo-echo-demo.en.vtt" srclang="en" label="English" default>
+</video>
+<figcaption>The shortcut, history, file transcription, models and privacy settings, with captions.</figcaption>
+</figure>
+</div>
+</section>
+<section class="section models" id="models">
+<div class="wrap duo">
+<div>
+<h2>Starts at 17 MB, grows if your GPU can</h2>
+<p>Whistle is the default. It is small enough for an ordinary laptop CPU. With an NVIDIA GPU you can switch to OpenAI Whisper, which covers many more languages.</p>
+<p style="margin-top:1rem">Auto mode picks an installed model that fits your hardware, and returns to the CPU if the GPU fails.</p>
+</div>
+<div class="scroll sizes">
+<table>
+<thead><tr><th scope="col">Model</th><th scope="col">Runs on</th><th scope="col">Download</th></tr></thead>
+<tbody>
+<tr><th scope="row">Whistle (default)</th><td>CPU</td><td>about 17 MB</td></tr>
+<tr><th scope="row">Whisper tiny</th><td>NVIDIA GPU</td><td>about 75 MB</td></tr>
+<tr><th scope="row">Whisper base</th><td>NVIDIA GPU</td><td>about 142 MB</td></tr>
+<tr><th scope="row">Whisper small</th><td>NVIDIA GPU</td><td>about 466 MB</td></tr>
+<tr><th scope="row">Whisper medium</th><td>NVIDIA GPU</td><td>about 1.5 GB</td></tr>
+<tr><th scope="row">Whisper large-v3</th><td>NVIDIA GPU</td><td>about 3.1 GB</td></tr>
+</tbody>
+</table>
+<p style="margin-top:1rem">GPU models also need a separate runtime of several GB. Echo Echo asks before downloading it.</p>
+</div>
+</div>
+</section>
+<section class="section dark" id="install">
+<div class="wrap">
+<h2>Install it from source</h2>
+<p class="lede">These commands are for Ubuntu and other Debian-based systems. A ready-made package is being tested.</p>
+<ol class="steps">
+<li><h3>Install the system libraries and uv</h3><p>uv manages Python and the app’s dependencies.</p><div class="cmd"><pre><code>sudo apt install build-essential git libportaudio2 libxcb-cursor0
+curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre><button type="button" hidden>Copy</button></div></li>
+<li><h3>Get Echo Echo</h3><p>The script installs everything into your user account. On GNOME with Wayland it offers to add the shortcut for you.</p><div class="cmd"><pre><code>git clone https://github.com/Boobalamurugan/echo-echo.git
+cd echo-echo
+./scripts/install-linux-user.sh</code></pre><button type="button" hidden>Copy</button></div></li>
+<li><h3>Start it and talk</h3><p>The first launch downloads the 17 MB speech model. Then press <strong>Ctrl+Alt+V</strong>, speak, and press it again.</p><div class="cmd"><pre><code>echo-echo</code></pre><button type="button" hidden>Copy</button></div></li>
+</ol>
+<div class="after"><a class="button solid" href="install/">Read the full guide</a><a class="button" href="install/#wayland">Set up the Wayland shortcut</a></div>
+</div>
+</section>
+<section class="section" id="questions">
+<div class="wrap faq">
+<h2>Questions people ask</h2>
+<div>
+<details open><summary>What is Echo Echo?</summary><p>Echo Echo is a free, open-source voice typing app for the Linux desktop. You press a shortcut, speak, and press it again. The speech is transcribed on your own computer and the text is copied to your clipboard, ready to paste into any app.</p></details><details><summary>Does Echo Echo send my voice to the cloud?</summary><p>No. Speech recognition runs locally, and the app has no telemetry. It connects to the internet only to download speech models or the optional GPU runtime. After the model is on disk, dictation works with no network connection.</p></details><details><summary>Do I need a graphics card?</summary><p>No. The default model, Whistle, is about 17 MB and runs on the CPU. If you have a supported NVIDIA GPU, you can download OpenAI Whisper models from inside the app and run those instead.</p></details><details><summary>Which languages can I dictate in?</summary><p>Whistle supports English, German, French, Spanish, Italian, Dutch and Polish. For other languages, use a Whisper model on an NVIDIA GPU.</p></details><details><summary>Does it work on Wayland?</summary><p>Yes, with one extra step. Wayland does not let apps listen for global shortcuts, so you add a keyboard shortcut in your desktop settings that runs the command echo-echo toggle. On X11, Ctrl+Alt+V works straight away.</p></details><details><summary>Is there a Windows or macOS version?</summary><p>Not yet. Echo Echo currently supports the Linux desktop only. It is developed and tested on Ubuntu.</p></details><details><summary>How much does Echo Echo cost?</summary><p>Nothing. There is no account, subscription or word limit. The source code is available under the MIT license.</p></details><details><summary>Can it transcribe audio files I already have?</summary><p>Yes. The Library page transcribes WAV files on your computer. Files need to be mono at 16 kHz for now.</p></details>
+</div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap foot-grid">
+<div>
+<h2>Why the name?</h2>
+<p>Echo Echo is an alien from Ben 10, a show I grew up with. The name is a small tribute to that childhood.</p>
+<small>This is a fan tribute. Echo Echo is not affiliated with or endorsed by Ben 10, Cartoon Network or Warner Bros. Discovery.</small>
+</div>
+<ul>
+<li><a href="install/">Install guide</a></li>
+<li><a href="#tour">Features</a></li>
+<li><a href="#privacy">Privacy</a></li>
+<li><a href="#questions">Questions</a></li>
+</ul>
+<ul>
+<li><a href="https://github.com/Boobalamurugan/echo-echo">Source code</a></li>
+<li><a href="https://github.com/Boobalamurugan/echo-echo/issues">Report a problem</a></li>
+<li><a href="https://github.com/Boobalamurugan/echo-echo/blob/main/CONTRIBUTING.md">Contribute</a></li>
+<li><a href="https://github.com/Boobalamurugan/echo-echo/blob/main/LICENSE">MIT license</a></li>
+</ul>
+</div>
+<div class="echo" aria-hidden="true"><span>Echo Echo</span><span>Echo Echo</span><span>Echo Echo</span><span>Echo Echo</span></div>
+</footer>
+
+<script src="js/site.js" defer></script>
+</body>
+</html>

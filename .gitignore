@@ -1,0 +1,55 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info/
+.uv-cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and local secrets
+.venv/
+.env
+.env.*
+!.env.example
+
+# Voice Assistant runtime files
+voice_assistant/audio/recordings/
+voice_assistant/logs/
+*.log
+
+# Personal notes and working files (not distributed)
+notebooks/
+audio_sample/
+testing/
+ui-ux-design/
+promo-video/
+.agents/
+.claude/
+.codex/
+skills-lock.json
+# Publish the user and contributor guides; keep other local notes private.
+docs/*
+!docs/architecture.md
+!docs/build-deb.md
+!docs/install.md
+!docs/images/
+
+# Third-party artwork and sounds that must not be redistributed
+voice_assistant/assets/omnitrix-ativado.mp3
+voice_assistant/assets/icons/ascii-art.png
+voice_assistant/assets/icons/echo_echo.png
+voice_assistant/assets/icons/echo_echo_in_omniverse-1.webp
+voice_assistant/assets/icons/tuyiy8dzhod4z9z7s4hn.png
+voice_assistant/assets/icons/image.png
+
+# Debian packaging build artifacts
+debian/.debhelper/
+debian/echo/
+debian/debhelper-build-stamp
+debian/files
+debian/*.substvars
+debian/*.debhelper.log

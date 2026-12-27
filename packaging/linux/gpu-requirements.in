@@ -1,0 +1,7 @@
+# Optional per-user GPU runtime. Never collected into the CPU application.
+torch==2.13.0
+openai-whisper==20250625
+numpy==2.4.6
+# Whisper's sdist is built without unpinned build isolation.
+setuptools==80.9.0
+wheel==0.45.1

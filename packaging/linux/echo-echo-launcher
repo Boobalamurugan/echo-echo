@@ -1,0 +1,19 @@
+#!/bin/sh
+# Keep desktop launches quiet; explicit commands retain their exit status.
+binary=/opt/echo-echo/echo-echo
+if [ "${1:-}" = --foreground ]; then
+    shift
+    exec "$binary" "$@"
+fi
+if [ "$#" -gt 0 ]; then
+    exec "$binary" "$@"
+fi
+umask 077
+log_dir="${XDG_STATE_HOME:-$HOME/.local/state}/echo/logs"
+mkdir -p "$log_dir" || exit 1
+log="$log_dir/launcher.log"
+if [ -f "$log" ] && [ "$(wc -c < "$log")" -gt 5242880 ]; then
+    mv -f "$log" "$log.1"
+fi
+nohup setsid "$binary" </dev/null >>"$log" 2>&1 &
+exit 0

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Echo Echo
+Comment=Speak naturally. Type anywhere. Run locally.
+Exec=/usr/bin/echo-echo
+TryExec=/usr/bin/echo-echo
+Icon=echo-echo
+Terminal=false
+Categories=Utility;Accessibility;
+StartupNotify=false

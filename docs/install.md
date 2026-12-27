@@ -1,0 +1,85 @@
+# Install Echo Echo
+
+You need a 64-bit Linux desktop, a microphone, and an internet connection for the first setup. Echo Echo is developed on Ubuntu.
+
+## Install from source
+
+1. Install the system libraries and [uv](https://docs.astral.sh/uv/), which provides the right Python version:
+
+   ```sh
+   sudo apt install build-essential git libportaudio2 libxcb-cursor0
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
+
+2. Open a new terminal, then download Echo Echo and run its installer:
+
+   ```sh
+   git clone https://github.com/Boobalamurugan/echo-echo.git
+   cd echo-echo
+   ./scripts/install-linux-user.sh
+   ```
+
+   The installer adds an `echo-echo` command and an app menu entry to your user account. It does not need sudo. Keep the folder, because the app runs from it.
+
+3. Start **Echo Echo** from the app menu, or run `echo-echo`. If the command is not found, log out and back in.
+
+The first launch downloads the Whistle speech model, about 17 MB.
+
+## Make your first dictation
+
+1. On **Home**, choose your microphone and select **Test microphone**.
+2. Wait until the sidebar says **Ready**.
+3. Press **Ctrl+Alt+V**, or click the badge, and speak.
+4. Press the shortcut again to stop. The text is copied to your clipboard.
+5. Press **Ctrl+V** where you want the text.
+
+On X11, Echo Echo also tries to paste for you if the same window still has focus. You can turn off automatic copying in **Settings**.
+
+## Set up the shortcut on Wayland
+
+Wayland does not let apps listen for global shortcuts, so your desktop runs the command instead. On GNOME, the installer offers to set this up. To add it yourself:
+
+1. Open **Settings → Keyboard → View and Customize Shortcuts → Custom Shortcuts**.
+2. Add a shortcut with the command `/home/YOUR_NAME/.local/bin/echo-echo toggle`.
+3. Assign **Ctrl+Alt+V**.
+
+Echo Echo must already be running. On Wayland it never types into other windows; you paste the text yourself. Some desktops may also ignore the recorder's position setting.
+
+## Use an NVIDIA GPU
+
+This is optional. You need driver 580 or newer and a card with compute capability 7.5 or newer.
+
+1. Open **Models** and choose a Whisper model. Start with `tiny` (75 MB) or `base` (142 MB).
+2. Select **Download** and confirm the GPU runtime, which takes several GB.
+
+The runtime is kept in `~/.local/share/echo/runtimes/` and does not change your system Python or drivers. If the GPU fails in Auto mode, Echo Echo goes back to Whistle on the CPU.
+
+## Fix common problems
+
+| Problem | What to do |
+|---|---|
+| No microphone levels | Check the input device in your system sound settings, then choose it again on **Home**. |
+| The shortcut does nothing | On Wayland, add the desktop shortcut above. On X11, another app may use the same keys; change them in **Settings → Shortcuts**. |
+| No tray icon | Some GNOME setups need a tray extension. The Control Center works without one. |
+| A model will not load | Open **Models**, download it again, then reload it from **Settings → Advanced**. |
+| The app does not start | Run `uv run echo-echo` in the project folder and read the message. Logs are in `~/.local/state/echo/logs/`. |
+
+If that does not help, [open an issue](https://github.com/Boobalamurugan/echo-echo/issues). Leave out private recordings and transcripts.
+
+## Update
+
+Quit the app, then run this in the project folder:
+
+```sh
+git pull && uv sync
+```
+
+## Remove
+
+Quit the app, run the uninstaller, then delete the project folder:
+
+```sh
+./scripts/uninstall-linux-user.sh
+```
+
+Settings, recordings and models stay on your disk. To delete settings, recordings and history too, run it with `--purge`. It does not ask again, so export anything you want to keep first. Model caches in `~/.cache/whisper/` and `~/.cache/cactus-needle/` may be shared with other apps.

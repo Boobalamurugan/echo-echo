@@ -1,0 +1,52 @@
+# Echo Echo
+
+> Echo Echo is a free, open-source (MIT) voice typing app for the Linux desktop. Speech is transcribed on the user's own computer and copied to the clipboard. Audio is never uploaded.
+
+- Platform: Linux desktop (X11 and Wayland), developed on Ubuntu. No Windows or macOS version yet.
+- Default shortcut: Ctrl+Alt+V on X11. On Wayland, bind `echo-echo toggle` in the desktop's keyboard settings.
+- Default model: Whistle, about 17 MB, runs on the CPU. Languages: English, German, French, Spanish, Italian, Dutch, Polish.
+- Optional models: OpenAI Whisper on NVIDIA GPUs (driver 580+, compute capability 7.5+).
+- Network use: only to download models or the optional GPU runtime. No telemetry, no account.
+- Price: free. License: MIT.
+- Author: Boobalamurugan S
+- Not related to the Amazon Echo. The name is a fan tribute to a Ben 10 character; the project is not affiliated with Ben 10 or Cartoon Network.
+
+## Pages
+
+- [Home](https://boobalamurugan.github.io/echo-echo/): features, privacy comparison, models and questions
+- [Install guide](https://boobalamurugan.github.io/echo-echo/install/): setup, Wayland shortcut, GPU, troubleshooting
+- [Source code](https://github.com/Boobalamurugan/echo-echo): README, documentation and issues
+
+## Questions
+
+### What is Echo Echo?
+
+Echo Echo is a free, open-source voice typing app for the Linux desktop. You press a shortcut, speak, and press it again. The speech is transcribed on your own computer and the text is copied to your clipboard, ready to paste into any app.
+
+### Does Echo Echo send my voice to the cloud?
+
+No. Speech recognition runs locally, and the app has no telemetry. It connects to the internet only to download speech models or the optional GPU runtime. After the model is on disk, dictation works with no network connection.
+
+### Do I need a graphics card?
+
+No. The default model, Whistle, is about 17 MB and runs on the CPU. If you have a supported NVIDIA GPU, you can download OpenAI Whisper models from inside the app and run those instead.
+
+### Which languages can I dictate in?
+
+Whistle supports English, German, French, Spanish, Italian, Dutch and Polish. For other languages, use a Whisper model on an NVIDIA GPU.
+
+### Does it work on Wayland?
+
+Yes, with one extra step. Wayland does not let apps listen for global shortcuts, so you add a keyboard shortcut in your desktop settings that runs the command echo-echo toggle. On X11, Ctrl+Alt+V works straight away.
+
+### Is there a Windows or macOS version?
+
+Not yet. Echo Echo currently supports the Linux desktop only. It is developed and tested on Ubuntu.
+
+### How much does Echo Echo cost?
+
+Nothing. There is no account, subscription or word limit. The source code is available under the MIT license.
+
+### Can it transcribe audio files I already have?
+
+Yes. The Library page transcribes WAV files on your computer. Files need to be mono at 16 kHz for now.
