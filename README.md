@@ -138,8 +138,14 @@ Bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBU
 - [Whisper](https://github.com/openai/whisper) by OpenAI (MIT)
 - [Qt for Python](https://doc.qt.io/qtforpython-6/) (LGPL-3.0)
 
-The name is a fan tribute to Echo Echo from Ben 10, a show I grew up with. This project is not affiliated with or endorsed by Ben 10, Cartoon Network or Warner Bros. Discovery.
+The name is a fan tribute to Echo Echo from Ben 10, a show I grew up with.
 
-## License
+## License and legal
 
-[MIT](LICENSE) © 2026 Boobalamurugan S. Models and dependencies keep their own licenses.
+The source code is released under the [MIT license](LICENSE), © 2026 Boobalamurugan S.
+
+- **The license does not cover the logo or the Ben 10 names.** If you publish a fork, use your own name and logo.
+- **This is an independent fan project.** It is not affiliated with, sponsored by or endorsed by Cartoon Network, Warner Bros. Discovery or the makers of Ben 10. Their trademarks belong to them.
+- **Models and dependencies keep their own licenses.**
+
+[NOTICE.md](NOTICE.md) has the full details, the third-party license list, and how rights holders can get in touch.
