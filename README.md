@@ -132,6 +132,23 @@ website/           the project website
 
 Bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Make it yours
+
+The logo comes from my own inspiration: Ben 10, the cartoon I grew up with. Yours can be different. Think of the cartoon you loved as a kid, draw something of your own inspired by it, and put it in your copy of the app.
+
+The logo is drawn in these files:
+
+| Where it appears | File |
+|---|---|
+| App and tray icon | `voice_assistant/assets/icons/download.svg` |
+| Sidebar | `voice_assistant/ui/icons.py` |
+| Record button on Home | `WatchHeroButton` in `voice_assistant/ui/components.py` |
+| Floating recorder | `voice_assistant/ui/recorder_logo.py` |
+| Terminal banner | `LOGO_LINES` in `voice_assistant/cli_banner.py` |
+| Website | `website/assets/img/icon.svg` |
+
+If you share your version publicly, use artwork you made or have permission to use.
+
 ## Credits
 
 - [Whistle and Needle](https://huggingface.co/Cactus-Compute/whistle) by Cactus Compute (Apache-2.0)
