@@ -13,11 +13,13 @@ from unittest.mock import patch
 import numpy as np
 from PySide6.QtCore import Qt, QRect, QCoreApplication, QEvent, QEventLoop, QTimer
 from PySide6.QtTest import QSignalSpy, QTest
-from PySide6.QtWidgets import QApplication
+from PySide6.QtGui import QColor
+from PySide6.QtWidgets import QApplication, QFileDialog, QTreeView
 from voice_assistant.config import ConfigManager
 from voice_assistant.controller import ApplicationController, AppState
 from voice_assistant.settings import Settings
 from voice_assistant.ui.activation_sound import DEFAULT_SOUND, ActivationSound
+from voice_assistant.ui.theme import colors
 
 APP = QApplication.instance() or QApplication([])
 APP.setQuitOnLastWindowClosed(False)
@@ -562,6 +564,23 @@ class DesktopTests(unittest.TestCase):
             loop.exec()
             self.assertEqual(done.count(), 1)
             self.assertEqual(player._path, DEFAULT_SOUND)
+
+    def test_file_dialog_text_is_readable_in_both_themes(self):
+        w = self.c._settings_dialog
+        for theme in ('dark', 'light'):
+            w._apply_theme(theme)
+            dialog = QFileDialog(w, 'Choose', self.temp.name)
+            dialog.setOption(QFileDialog.Option.DontUseNativeDialog)
+            dialog.setViewMode(QFileDialog.ViewMode.Detail)
+            dialog.show()
+            APP.processEvents()
+            view = dialog.findChild(QTreeView)
+            text = QColor(colors(theme)['text']).lightnessF()
+            for widget in (view.viewport(), dialog):
+                image = widget.grab().toImage()
+                background = image.pixelColor(image.width() - 3, image.height() - 3).lightnessF()
+                self.assertGreater(abs(text - background), .5, theme)
+            dialog.close()
 
     def test_sound_preview_never_plays_during_capture(self):
         with patch.object(self.c._activation_sound, 'play') as play:

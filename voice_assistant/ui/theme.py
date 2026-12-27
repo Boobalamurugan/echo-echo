@@ -620,6 +620,53 @@ def stylesheet(mode='dark'):
         border: none;
         outline: none;
     }}
+    QDialog, QMessageBox {{
+        background: {t['bg']};
+    }}
+    QFileDialog QTreeView, QFileDialog QListView {{
+        background: {t['surface']};
+        color: {t['text']};
+        border: 1px solid {t['border']};
+        border-radius: 8px;
+        selection-background-color: {t['selection']};
+        selection-color: {t['text']};
+    }}
+    QFileDialog QTreeView::item:selected, QFileDialog QListView::item:selected {{
+        background: {t['selection']};
+        color: {t['text']};
+    }}
+    QFileDialog QHeaderView, QFileDialog QHeaderView::section {{
+        background: {t['raised']};
+        color: {t['text']};
+        border: none;
+        padding: 4px 6px;
+        min-height: 20px;
+    }}
+    QFileDialog QToolButton {{
+        background: {t['muted'] if not is_light_mode(mode) else t['raised']};
+        border: 1px solid {t['border']};
+        border-radius: 6px;
+        padding: 4px;
+    }}
+    QFileDialog QToolButton:hover, QFileDialog QToolButton:checked {{
+        background: {t['primary'] if not is_light_mode(mode) else t['selection']};
+    }}
+    QFileDialog QToolButton:disabled {{
+        background: {t['raised']};
+    }}
+    QScrollBar:horizontal {{
+        background: transparent;
+        height: 8px;
+        margin: 0;
+    }}
+    QScrollBar::handle:horizontal {{
+        background: {t['border']};
+        border-radius: 4px;
+        min-width: 24px;
+    }}
+    QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {{
+        width: 0;
+    }}
     QListWidget::item {{
         padding: 0px;
         border: none;
