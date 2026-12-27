@@ -12,11 +12,12 @@ import unittest
 from unittest.mock import patch
 import numpy as np
 from PySide6.QtCore import Qt, QRect, QCoreApplication, QEvent
-from PySide6.QtTest import QTest
+from PySide6.QtTest import QSignalSpy, QTest
 from PySide6.QtWidgets import QApplication
 from voice_assistant.config import ConfigManager
 from voice_assistant.controller import ApplicationController, AppState
 from voice_assistant.settings import Settings
+from voice_assistant.ui.activation_sound import DEFAULT_SOUND, ActivationSound
 
 APP = QApplication.instance() or QApplication([])
 APP.setQuitOnLastWindowClosed(False)
@@ -530,6 +531,43 @@ class DesktopTests(unittest.TestCase):
         w.activation_sound.setChecked(False)
         w.save.click()
         self.assertFalse(self.config.reload().activation_sound)
+
+    def test_custom_sound_is_saved_previewed_and_reset(self):
+        w = self.c._settings_dialog
+        sound = Path(self.temp.name) / 'mine.wav'
+        sound.write_bytes(DEFAULT_SOUND.read_bytes())
+        player = self.c._activation_sound
+        with patch('voice_assistant.ui.control_center.QFileDialog.getOpenFileName', return_value=(str(sound), '')), \
+                patch.object(player, 'play') as play:
+            w.sound_choose.click()
+            play.assert_called_once()
+        self.assertEqual(self.config.reload().activation_sound_path, str(sound))
+        self.assertEqual(player._path, sound)
+        self.assertIn('mine.wav', w.sound_name.text())
+        w.sound_reset.click()
+        self.assertEqual(self.config.reload().activation_sound_path, '')
+        self.assertEqual(player._path, DEFAULT_SOUND)
+
+    def test_missing_or_broken_custom_sound_falls_back_and_still_finishes(self):
+        broken = Path(self.temp.name) / 'broken.mp3'
+        broken.write_text('not audio')
+        for path in (broken, Path(self.temp.name) / 'missing.mp3'):
+            player = ActivationSound(custom_path=str(path))
+            done = QSignalSpy(player.finished)
+            player.play()
+            if not done.count():
+                done.wait(4000)
+            self.assertEqual(done.count(), 1)
+            self.assertEqual(player._path, DEFAULT_SOUND)
+
+    def test_sound_preview_never_plays_during_capture(self):
+        with patch.object(self.c._activation_sound, 'play') as play:
+            self.c._state = AppState.RECORDING
+            self.c._settings_dialog.sound_preview_requested.emit()
+            play.assert_not_called()
+            self.c._state = AppState.IDLE
+            self.c._settings_dialog.sound_preview_requested.emit()
+            play.assert_called_once()
 
     def test_bottom_center_on_offset_screen(self):
         from unittest.mock import Mock

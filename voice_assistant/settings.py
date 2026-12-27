@@ -27,6 +27,7 @@ class Settings:
         popup_height: Popup height in pixels.
         log_level: Python logging level string.
         tray_icon_path: Optional absolute path to a custom tray icon image.
+        activation_sound_path: Optional absolute path to a custom activation sound; empty uses the default.
     """
 
     hotkey: str = "<ctrl>+<alt>+v"
@@ -56,6 +57,7 @@ class Settings:
     close_to_tray: bool = True
     notifications: bool = True
     activation_sound: bool = True
+    activation_sound_path: str = ""
     initial_model_setup_pending: bool = True
 
     # ── Serialization ──────────────────────────────────────────

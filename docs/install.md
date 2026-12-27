@@ -53,6 +53,8 @@ The first launch downloads the Whistle speech model, about 17 MB.
 
 On X11, Echo Echo also tries to paste for you if the same window still has focus. You can turn off automatic copying in **Settings**.
 
+To use your own recording sound, open **Settings → General → Recording sound** and choose an MP3, WAV, OGG or FLAC file. Only the first 2.5 seconds play.
+
 ## Set up the shortcut on Wayland
 
 Wayland does not let apps listen for global shortcuts, so your desktop runs the command instead. On GNOME, the source installer offers to set this up. To add it yourself:

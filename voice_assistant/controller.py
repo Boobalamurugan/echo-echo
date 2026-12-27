@@ -107,8 +107,9 @@ class ApplicationController(QObject):
         )
 
         self._whisper = WhisperEngine(parent=self)
-        self._activation_sound = ActivationSound(self)
+        self._activation_sound = ActivationSound(self, self._settings.activation_sound_path)
         self._activation_sound.finished.connect(self._on_activation_sound_finished)
+        self._activation_sound.unplayable.connect(self._on_activation_sound_unplayable)
         self._clipboard = ClipboardManager()
         self._hotkey = HotkeyManager(
             hotkey=self._settings.hotkey,
@@ -338,6 +339,16 @@ class ApplicationController(QObject):
     def _on_activation_sound_finished(self):
         if self._state == AppState.STARTING_RECORDING:
             self._begin_recording()
+
+    def _on_activation_sound_unplayable(self):
+        logger.warning("The chosen activation sound could not be played; using the default sound.")
+        if self._settings_dialog:
+            self._settings_dialog.sound_unplayable()
+
+    def _preview_activation_sound(self):
+        # Playing during capture would record the sound itself.
+        if self._state not in {AppState.STARTING_RECORDING, AppState.RECORDING}:
+            self._activation_sound.play()
 
     def _begin_recording(self):
         if self._state not in {AppState.IDLE, AppState.STARTING_RECORDING}:
@@ -732,6 +743,7 @@ class ApplicationController(QObject):
             self._settings_dialog.copy_requested.connect(self._copy_transcription)
             self._settings_dialog.file_requested.connect(self._transcribe_file)
             self._settings_dialog.file_cancel_requested.connect(self._whisper.cancel)
+            self._settings_dialog.sound_preview_requested.connect(self._preview_activation_sound)
             self._settings_dialog.quit_requested.connect(self._on_quit)
             self._settings_dialog.show_transcription(self._last_transcription)
             if self._download_name is not None:
@@ -781,6 +793,8 @@ class ApplicationController(QObject):
         model_changed = any(getattr(new_settings, field) != getattr(old_settings, field)
                             for field in ("backend", "model_name", "device", "dtype"))
         self._settings = new_settings
+        if new_settings.activation_sound_path != old_settings.activation_sound_path:
+            self._activation_sound.set_custom_path(new_settings.activation_sound_path)
         self._apply_popup_preferences()
         if self._settings_dialog:
             self._settings_dialog.settings_saved(new_settings, reloading=model_changed)

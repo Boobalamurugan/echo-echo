@@ -159,7 +159,9 @@ The logo is drawn in these files:
 | Terminal banner | `LOGO_LINES` in `voice_assistant/cli_banner.py` |
 | Website | `website/assets/img/icon.svg` |
 
-If you share your version publicly, use artwork you made or have permission to use.
+You can also change the sound that plays before recording, without touching the code: open **Settings → General → Recording sound** and choose your own audio file.
+
+If you share your version publicly, use artwork and sounds you made or have permission to use.
 
 ## Credits
 

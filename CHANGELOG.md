@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- Debian package for Ubuntu 22.04 and later (beta)
+- Choose your own recording sound in Settings
+
 ## 1.1.1
 
 First public version.

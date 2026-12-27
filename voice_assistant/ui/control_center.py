@@ -107,6 +107,7 @@ class ControlCenter(QWidget):
     file_requested = Signal(str)
     file_cancel_requested = Signal()
     quit_requested = Signal()
+    sound_preview_requested = Signal()
     device_requested = Signal(str)
     _history_scanned = Signal(int, object)
 
@@ -1749,8 +1750,9 @@ class ControlCenter(QWidget):
         )
         self.activation_sound = self._checkbox(
             gl, 'Play sound before recording', 'activation_sound',
-            'Plays a short activation chime just before the microphone opens.',
+            'Plays a short sound just before the microphone opens.',
         )
+        self._sound_row(gl)
         self.notifications = self._checkbox(
             gl, 'Show completion notifications', 'notifications',
             'Desktop toast when text is ready (never includes spoken words).',
@@ -1763,6 +1765,51 @@ class ControlCenter(QWidget):
         layout.addWidget(group)
         self.feedback = label('', 'muted')
         layout.addWidget(self.feedback)
+
+    def _sound_row(self, layout):
+        row = SettingRow()
+        row.setCursor(Qt.CursorShape.ArrowCursor)
+        contents = QHBoxLayout(row)
+        contents.setContentsMargins(16, 12, 16, 12)
+        contents.setSpacing(8)
+        text_col = QVBoxLayout()
+        text_col.setSpacing(2)
+        text_col.addWidget(label('Recording sound', 'cardTitle'))
+        self.sound_name = label('', 'muted')
+        text_col.addWidget(self.sound_name)
+        contents.addLayout(text_col, 1)
+        self.sound_reset = button('Use default', lambda: self._save_fields(activation_sound_path=''))
+        self.sound_play = button('Play', self.sound_preview_requested.emit)
+        self.sound_choose = button('Choose file', self._choose_sound)
+        for control in (self.sound_reset, self.sound_play, self.sound_choose):
+            contents.addWidget(control)
+        layout.addWidget(row)
+        self._update_sound_row()
+
+    def _update_sound_row(self):
+        path = self._settings.activation_sound_path
+        missing = bool(path) and not Path(path).is_file()
+        if not path:
+            text = 'Default sound. Choose an MP3, WAV, OGG or FLAC file to use your own.'
+        elif missing:
+            text = f'{Path(path).name} was not found, so the default sound plays.'
+        else:
+            text = f'{Path(path).name} (up to 2.5 seconds is played)'
+        self.sound_name.setText(text)
+        self.sound_reset.setVisible(bool(path))
+
+    def _choose_sound(self):
+        current = self._settings.activation_sound_path
+        path, _ = QFileDialog.getOpenFileName(
+            self, 'Choose recording sound', str(Path(current).parent) if current else '',
+            'Audio files (*.mp3 *.wav *.ogg *.flac)')
+        if path:
+            self._save_fields(activation_sound_path=path)
+            self.sound_preview_requested.emit()
+
+    def sound_unplayable(self):
+        name = Path(self._settings.activation_sound_path).name
+        self.sound_name.setText(f'{name} could not be played, so the default sound plays.')
 
     def _section_audio(self, layout):
         card = QFrame(objectName='card')
@@ -2134,6 +2181,7 @@ class ControlCenter(QWidget):
         ):
             control.setChecked(value)
         self._syncing = False
+        self._update_sound_row()
         self._applying_model = reloading
         self._apply_theme(settings.theme)
         self.feedback.setText('Saved' if not reloading else 'Loading speech model…')

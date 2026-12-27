@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 from voice_assistant import __version__
 
 # Packaging-only revision; the bundled application version is unchanged.
-DEBIAN_VERSION = f'{__version__}-15'
+DEBIAN_VERSION = f'{__version__}-1'
 BASELINE_GLIBC = (2, 35)
 
 

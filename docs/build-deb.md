@@ -49,7 +49,7 @@ models are bundled. GPU locks are shipped as small data files for later **opt-in
 See [architecture.md](architecture.md) for architecture and lock regeneration.
 
 The actual output path is printed by the build. The current package revision
-is `1.1.1-15`, defined by `DEBIAN_VERSION` in `scripts/package-deb.py`.
+is `1.2.0-1`, defined by `DEBIAN_VERSION` in `scripts/package-deb.py`.
 Never package an old `dist/echo-echo`.
 
 ## 2. Verify the exact artifact
@@ -122,7 +122,7 @@ Settings and OS drivers are not changed by installation. Optional GPU runtime an
 models download later only if a compatible NVIDIA GPU is detected and the user opts in. Test microphone, clipboard, tray, hotkeys, offline
 launch, GPU failure/Whistle fallback and uninstall separately on each desktop.
 Record revision, OS, display server, GPU/driver and results; a headless container
-build is not desktop compatibility certification. Revision `1.1.1-15` passed
+build is not desktop compatibility certification. Revision `1.2.0-1` passed
 install, offline CPU inference, Ctrl+Alt+V dictation, `toggle`, quit and removal in clean Ubuntu
 22.04, 24.04 and 26.04 containers with a virtual X11 screen and simulated microphone. That is **not** a
 real 22.04 or 24.04 desktop, Wayland or NVIDIA GPU test. See [install.md](install.md).

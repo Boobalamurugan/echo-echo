@@ -18,6 +18,7 @@
   "start_minimized": false,
   "notifications": true,
   "activation_sound": true,
+  "activation_sound_path": "",
   "microphone_device": null,
   "schema_version": 2,
   "automatic_clipboard": true,
