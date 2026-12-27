@@ -635,12 +635,15 @@ def stylesheet(mode='dark'):
         background: {t['selection']};
         color: {t['text']};
     }}
-    QFileDialog QHeaderView, QFileDialog QHeaderView::section {{
+    QFileDialog QHeaderView {{
+        background: {t['raised']};
+        border: none;
+    }}
+    QFileDialog QHeaderView::section {{
         background: {t['raised']};
         color: {t['text']};
         border: none;
         padding: 4px 6px;
-        min-height: 20px;
     }}
     QFileDialog QToolButton {{
         background: {t['muted'] if not is_light_mode(mode) else t['raised']};
