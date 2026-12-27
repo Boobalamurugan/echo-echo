@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 import numpy as np
-from PySide6.QtCore import Qt, QRect, QCoreApplication, QEvent
+from PySide6.QtCore import Qt, QRect, QCoreApplication, QEvent, QEventLoop, QTimer
 from PySide6.QtTest import QSignalSpy, QTest
 from PySide6.QtWidgets import QApplication
 from voice_assistant.config import ConfigManager
@@ -554,9 +554,12 @@ class DesktopTests(unittest.TestCase):
         for path in (broken, Path(self.temp.name) / 'missing.mp3'):
             player = ActivationSound(custom_path=str(path))
             done = QSignalSpy(player.finished)
-            player.play()
-            if not done.count():
-                done.wait(4000)
+            # QTest waits hold the GIL, which deadlocks with Qt's audio thread.
+            loop = QEventLoop()
+            player.finished.connect(loop.quit)
+            QTimer.singleShot(4000, loop.quit)
+            QTimer.singleShot(0, player.play)
+            loop.exec()
             self.assertEqual(done.count(), 1)
             self.assertEqual(player._path, DEFAULT_SOUND)
 
