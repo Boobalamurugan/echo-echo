@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 from voice_assistant import __version__
 
 # Packaging-only revision; the bundled application version is unchanged.
-DEBIAN_VERSION = f'{__version__}-14'
+DEBIAN_VERSION = f'{__version__}-15'
 BASELINE_GLIBC = (2, 35)
 
 
@@ -64,6 +64,8 @@ def build(bundle: Path, output: Path):
     documentation = stage / 'usr/share/doc/echo-echo'
     documentation.mkdir(parents=True)
     shutil.copy2(ROOT / 'README.md', documentation / 'README.md')
+    shutil.copy2(ROOT / 'LICENSE', documentation / 'copyright')
+    shutil.copy2(ROOT / 'NOTICE.md', documentation / 'NOTICE.md')
     shutil.copy2(ROOT / 'build/cpu-assets/LICENSE-cactus.txt', documentation / 'LICENSE-cactus.txt')
     # Preserve available upstream license files, including licenses in dist-info.
     inventory = []
@@ -102,10 +104,9 @@ Architecture: amd64
 Maintainer: Echo Echo contributors
 Installed-Size: {size}
 Depends: {depends}
-Description: Local voice-to-text desktop assistant (test candidate)
+Description: Local voice typing for the Linux desktop (beta)
  Bundled Python and Qt with Whistle CPU weights and native engine included.
  Optional NVIDIA GPU models and runtime download separately through the application.
- Native desktop validation is required before release.
 ''')
     # Normalize permission/ownership in archive, irrespective of build umask.
     for path in stage.rglob('*'):
@@ -119,8 +120,8 @@ Description: Local voice-to-text desktop assistant (test candidate)
         digest = hashlib.file_digest(stream, 'sha256').hexdigest()
     (output / 'SHA256SUMS.txt').write_text(f'{digest}  {artifact.name}\n')
     (output / 'RELEASE_NOTES.md').write_text(
-        f'# Echo Echo {DEBIAN_VERSION} test candidate\n\n'
-        'Not approved for public release. See README.md in the package for usage and limitations.\n'
+        f'# Echo Echo {DEBIAN_VERSION} (beta)\n\n'
+        'See README.md in the package for usage and limitations.\n'
     )
     return artifact
 
