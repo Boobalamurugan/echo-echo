@@ -37,6 +37,7 @@ from voice_assistant import __version__
 from voice_assistant.history import HistoryRepository
 from voice_assistant.library import LibraryRepository
 from voice_assistant.speech.model_advisor import WHISPER_MODELS
+from voice_assistant.platform.linux import is_wayland_session
 from voice_assistant.ui.components import (
     DropZoneCard,
     ErrorDetailsDialog,
@@ -53,6 +54,7 @@ from voice_assistant.ui.components import (
 )
 from voice_assistant.ui.desktop_shortcut import desktop_recording_shortcut
 from voice_assistant.ui.icons import icon_pixmap, vector_icon
+from voice_assistant.ui.help_links import INSTALL_GUIDE_URL, ISSUES_URL, SHORTCUT_GUIDE_URL, TROUBLESHOOTING_URL
 from voice_assistant.ui.onboarding import OnboardingDialog
 from voice_assistant.ui.theme import colors, is_light_mode, stylesheet
 from voice_assistant.utils import get_user_data_dir
@@ -1650,7 +1652,7 @@ class ControlCenter(QWidget):
     def _preferences(self):
         page = self._page('Settings')
         self.settings_nav = QButtonGroup(self)
-        self.sections = ('General', 'Audio', 'Transcription', 'Shortcuts', 'Appearance', 'Privacy', 'Advanced', 'About')
+        self.sections = ('General', 'Audio', 'Transcription', 'Shortcuts', 'Appearance', 'Privacy', 'Advanced', 'Help', 'About')
         self.settings_section_menu = QComboBox()
         self.settings_section_menu.setAccessibleName('Settings section')
         for section in self.sections:
@@ -1870,7 +1872,8 @@ class ControlCenter(QWidget):
         il.setSpacing(10)
         self._shortcuts_info_icon = QLabel()
         il.addWidget(self._shortcuts_info_icon)
-        il.addWidget(label("On Wayland, bind 'echo-echo toggle' in your desktop keyboard settings.", 'muted'), 1)
+        il.addWidget(label("On Wayland, add a shortcut for 'echo-echo toggle' in your desktop keyboard settings.", 'muted'), 1)
+        il.addWidget(button('Show me how', lambda: self._open_link(SHORTCUT_GUIDE_URL)))
         layout.addWidget(info_card)
 
         self.hotkey = QLineEdit(self._settings.hotkey)
@@ -2082,6 +2085,35 @@ class ControlCenter(QWidget):
         for control in (self.backend, self.device, self.precision, self.model):
             control.currentIndexChanged.connect(self._model_edited)
 
+    def _open_link(self, url):
+        if not QDesktopServices.openUrl(QUrl(url)):
+            self.show_error(f'Could not open a browser. Visit {url}')
+
+    def _section_help(self, layout):
+        card = QFrame(objectName='card')
+        cl = QVBoxLayout(card)
+        cl.setContentsMargins(16, 16, 16, 16)
+        cl.setSpacing(12)
+        cl.addWidget(label('These pages open in your browser.', 'muted'))
+        for title, description, action, url in (
+            ('Set up the shortcut', 'Wayland needs this once. The guide has screenshots.', 'Show me how', SHORTCUT_GUIDE_URL),
+            ('Install guide', 'Installing, updating and removing Echo Echo.', 'Open guide', INSTALL_GUIDE_URL),
+            ('Fix common problems', 'Microphone, shortcut and startup problems.', 'Open fixes', TROUBLESHOOTING_URL),
+            ('Report a problem', 'Leave out private recordings and transcripts.', 'Open issues', ISSUES_URL),
+        ):
+            row = QHBoxLayout()
+            row.setSpacing(16)
+            text = QVBoxLayout()
+            text.setSpacing(2)
+            text.addWidget(label(title, 'cardTitle'))
+            text.addWidget(label(description, 'muted'))
+            row.addLayout(text, 1)
+            link = button(action, lambda _=False, target=url: self._open_link(target))
+            link.setAccessibleName(f'{title}: {action}')
+            row.addWidget(link)
+            cl.addLayout(row)
+        layout.addWidget(card)
+
     def _section_about(self, layout):
         card = QFrame(objectName='card')
         cl = QVBoxLayout(card)
@@ -2109,7 +2141,9 @@ class ControlCenter(QWidget):
 
     def _open_onboarding(self):
         shortcut = self._desktop_shortcut or (format_hotkey(self._registered_shortcut) if self._registered_shortcut else 'Ctrl + Alt + V')
-        dlg = OnboardingDialog(self._settings.theme, shortcut, self)
+        needs_setup = is_wayland_session() and not self._desktop_shortcut
+        dlg = OnboardingDialog(self._settings.theme, shortcut, self, needs_shortcut_setup=needs_setup)
+        dlg.shortcut_help_requested.connect(lambda: self._open_link(SHORTCUT_GUIDE_URL))
         dlg.download_whistle_requested.connect(lambda: self.download_requested.emit(('whistle', 'whistle')))
         dlg.mic_test_requested.connect(self.microphone_test_requested.emit)
         dlg.try_pill_requested.connect(self.recording_requested.emit)

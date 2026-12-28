@@ -18,6 +18,13 @@ This is the easiest way. You need Ubuntu 22.04 or later on a 64-bit Intel or AMD
 
 The Whistle speech model is included, so it works offline from the start. On Wayland, [add the shortcut](#set-up-the-shortcut-on-wayland) as well.
 
+Use `apt`, not `dpkg -i`. Echo Echo needs the system libraries `libportaudio2` and `libxcb-cursor0`; `apt` installs them, `dpkg -i` does not. If you already ran `dpkg -i` and it reported dependency problems, finish the install with:
+
+```bash
+sudo apt update
+sudo apt --fix-broken install
+```
+
 To check the download, compare the output of `sha256sum EchoEcho-linux-amd64.deb` with `SHA256SUMS.txt` on the [release page](https://github.com/Boobalamurugan/echo-echo/releases/latest).
 
 ## Install from source
@@ -57,7 +64,7 @@ To use your own recording sound, open **Settings → General → Recording sound
 
 ## Set up the shortcut on Wayland
 
-Wayland does not let apps listen for global shortcuts, so your desktop runs the command instead. On GNOME, the source installer offers to set this up. To add it yourself:
+Wayland does not let apps listen for global shortcuts, so your desktop runs the command instead. On GNOME, the source installer offers to set this up. To add it yourself ([steps with screenshots](https://boobalamurugan.github.io/echo-echo/install/#wayland)):
 
 1. Open **Settings → Keyboard → View and Customize Shortcuts → Custom Shortcuts**.
 2. Add a shortcut with the command `/usr/bin/echo-echo toggle`. If you installed from source, use `/home/YOUR_NAME/.local/bin/echo-echo toggle`.
@@ -79,7 +86,7 @@ The runtime is kept in `~/.local/share/echo/runtimes/` and does not change your 
 | Problem | What to do |
 |---|---|
 | No microphone levels | Check the input device in your system sound settings, then choose it again on **Home**. |
-| The shortcut does nothing | On Wayland, add the desktop shortcut above. On X11, another app may use the same keys; change them in **Settings → Shortcuts**. |
+| The shortcut does nothing | On Wayland, add the desktop shortcut above. On X11, another app may use the same keys; quit Echo Echo, change `hotkey` in `~/.config/echo/config.json` and start it again. |
 | No tray icon | Some GNOME setups need a tray extension. The Control Center works without one. |
 | A model will not load | Open **Models**, download it again, then reload it from **Settings → Advanced**. |
 | The app does not start | Run `/usr/bin/echo-echo --foreground`, or `uv run echo-echo` in the project folder if you installed from source, and read the message. Logs are in `~/.local/state/echo/logs/`. |

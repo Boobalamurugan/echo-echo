@@ -33,7 +33,7 @@
    "url": "https://boobalamurugan.github.io/echo-echo/install/",
    "inLanguage": "en",
    "datePublished": "2026-12-27",
-   "dateModified": "2026-12-27",
+   "dateModified": "2026-12-28",
    "author": {
     "@type": "Person",
     "@id": "https://boobalamurugan.github.io/echo-echo/#author",
@@ -82,6 +82,12 @@
 </header>
 <main id="main" class="section doc">
 <div class="wrap">
+<h2 id="before">Before you install</h2>
+<ul class="list">
+<li><strong>Install with <code>apt</code>, not <code>dpkg -i</code>.</strong> Echo Echo needs two system libraries: <code>libportaudio2</code> for the microphone and <code>libxcb-cursor0</code> for its windows. <code>apt</code> installs them for you. <code>dpkg -i</code> does not, and stops with an error.</li>
+<li><strong>Check whether you use Wayland.</strong> Run the command below. If it prints <code>wayland</code>, you need to <a href="#wayland">add the keyboard shortcut yourself</a>, once, after installing. If it prints <code>x11</code>, the shortcut works straight away.</li>
+</ul>
+<div class="cmd"><pre><code>echo $XDG_SESSION_TYPE</code></pre><button type="button" hidden>Copy</button></div>
 <h2 id="package">Install the package</h2>
 <p>This is the easiest way. You need Ubuntu 22.04 or later on a 64-bit Intel or AMD PC. The package is in beta.</p>
 <p><a class="button solid" href="https://github.com/Boobalamurugan/echo-echo/releases/latest/download/EchoEcho-linux-amd64.deb">Download for Ubuntu (.deb)</a></p>
@@ -89,6 +95,7 @@
 <div class="cmd"><pre><code>cd ~/Downloads
 sudo apt install ./EchoEcho-linux-amd64.deb</code></pre><button type="button" hidden>Copy</button></div>
 <p>Start Echo Echo from your app menu. The speech model is included, so it works offline from the start. On Wayland, <a href="#wayland">add the shortcut</a> as well.</p>
+<p>If you already ran <code>dpkg -i</code> and saw &ldquo;dependency problems&rdquo;, <a href="#dependencies">finish the install here</a>.</p>
 <p>To check the download, compare its SHA-256 hash with the one on the <a href="https://github.com/Boobalamurugan/echo-echo/releases/latest">release page</a>.</p>
 <h2 id="source">Install from source</h2>
 <p>On Ubuntu and other Debian-based systems, install the audio and display libraries, then <a href="https://docs.astral.sh/uv/">uv</a>, which provides the right Python version.</p>
@@ -109,23 +116,32 @@ cd echo-echo
 <li>Press Ctrl+V in the app where you want the text.</li>
 </ol>
 <h2 id="wayland">Set up the shortcut on Wayland</h2>
-<p>Recent Ubuntu releases use Wayland by default, and Wayland does not let apps listen for global shortcuts. Your desktop runs the command instead. On GNOME, the source installer offers to set this up. To add it yourself:</p>
+<p>Recent Ubuntu releases use Wayland by default, and Wayland does not let apps listen for global shortcuts. Your desktop runs the command instead. On GNOME, the source installer offers to set this up. If you installed the package, add it yourself:</p>
 <ol class="list">
-<li>Open Settings, then Keyboard, then View and Customize Shortcuts, then Custom Shortcuts.</li>
-<li>Add a shortcut named Echo Echo.</li>
-<li>Set the command to the one below.</li>
-<li>Press Ctrl+Alt+V as the key combination.</li>
+<li>Open your system Settings and select Keyboard. Scroll down and select <strong>View and Customize Shortcuts</strong>.
+<figure class="shot"><img src="../assets/img/shortcut-1-keyboard.webp" width="970" height="630" loading="lazy" decoding="async" alt="GNOME Settings, Keyboard page, with View and Customize Shortcuts at the bottom"><figcaption>Settings, then Keyboard</figcaption></figure></li>
+<li>Scroll to the end of the list and select <strong>Custom Shortcuts</strong>, then <strong>Add Shortcut</strong>.
+<figure class="shot"><img src="../assets/img/shortcut-2-custom.webp" width="970" height="630" loading="lazy" decoding="async" alt="GNOME Keyboard Shortcuts window with Custom Shortcuts as the last category"><figcaption>Custom Shortcuts is the last category</figcaption></figure></li>
+<li>Enter <strong>Echo Echo</strong> as the name and the command below. Select Set Shortcut, press <strong>Ctrl+Alt+V</strong>, then select Add.
+<figure class="shot"><img src="../assets/img/shortcut-3-command.webp" width="970" height="630" loading="lazy" decoding="async" alt="GNOME custom shortcut named Echo Echo with the command /usr/bin/echo-echo toggle and the keys Ctrl, Alt and V"><figcaption>The finished shortcut</figcaption></figure></li>
 </ol>
+<p>This is the command:</p>
 <div class="cmd"><pre><code>/usr/bin/echo-echo toggle</code></pre><button type="button" hidden>Copy</button></div>
 <p>If you installed from source, use <code>/home/YOUR_NAME/.local/bin/echo-echo toggle</code> with your own user name.</p>
+<p>The screenshots are from GNOME 50 on Ubuntu, so other versions may look slightly different. On another desktop, such as KDE Plasma, add the same command in its keyboard shortcut settings.</p>
 <p>Echo Echo must already be running. On Wayland it copies the text and you paste it yourself; it does not type into other windows.</p>
 <h2 id="gpu">Use an NVIDIA GPU</h2>
 <p>This is optional. GPU models need an NVIDIA card with compute capability 7.5 or newer and driver 580 or newer. Open Models, choose a Whisper model and select Download. Echo Echo asks before it downloads the GPU runtime, which takes several GB, and keeps it separate from your system Python and drivers.</p>
 <h2 id="problems">Fix common problems</h2>
+<h3 id="dependencies">dpkg reports dependency problems</h3>
+<p>This happens when you install with <code>dpkg -i</code>, which does not install the libraries Echo Echo needs. Finish the install with:</p>
+<div class="cmd"><pre><code>sudo apt update
+sudo apt --fix-broken install</code></pre><button type="button" hidden>Copy</button></div>
+<p>If <code>apt</code> offers to remove Echo Echo instead, answer no and run <code>sudo apt install ./EchoEcho-linux-amd64.deb</code> in the folder with the download.</p>
 <h3>No microphone levels</h3>
 <p>Check the input device in your system sound settings, then choose the same device on Home. Reconnecting a microphone can change its position in the list.</p>
 <h3>The shortcut does nothing</h3>
-<p>On Wayland, add the desktop shortcut described above. On X11, another app may already use Ctrl+Alt+V, so choose a different combination in Settings, then Shortcuts.</p>
+<p>On Wayland, add the desktop shortcut described above. On X11, another app may already use Ctrl+Alt+V, so quit Echo Echo, change <code>hotkey</code> in <code>~/.config/echo/config.json</code> and start it again.</p>
 <h3>The app does not start</h3>
 <p>Run <code>/usr/bin/echo-echo --foreground</code>, or <code>uv run echo-echo</code> in the project folder if you installed from source, and read the message. Logs are in <code>~/.local/state/echo/logs/</code>. If you <a href="https://github.com/Boobalamurugan/echo-echo/issues">report a problem</a>, leave out private recordings and transcripts.</p>
 <h2 id="update">Update or remove Echo Echo</h2>

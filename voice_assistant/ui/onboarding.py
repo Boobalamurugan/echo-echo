@@ -24,11 +24,13 @@ class OnboardingDialog(QDialog):
     mic_test_requested = Signal()
     try_pill_requested = Signal()
     microphone_selected = Signal(object)
+    shortcut_help_requested = Signal()
 
-    def __init__(self, theme='dark', shortcut='Ctrl + Alt + V', parent=None):
+    def __init__(self, theme='dark', shortcut='Ctrl + Alt + V', parent=None, needs_shortcut_setup=False):
         super().__init__(parent)
         self._theme_mode = theme
         self._shortcut = shortcut
+        self._needs_shortcut_setup = needs_shortcut_setup
         self._step = 0
         self.setWindowTitle('Echo Echo — Setup Guide')
         self.resize(680, 560)
@@ -245,7 +247,10 @@ class OnboardingDialog(QDialog):
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
         desc = label(
-            'Press this shortcut from any window to summon the floating recorder pill and start dictating.',
+            "Your desktop uses Wayland, so add this shortcut once in your keyboard settings. "
+            "Set its command to 'echo-echo toggle'."
+            if self._needs_shortcut_setup
+            else 'Press this shortcut from any window to summon the floating recorder pill and start dictating.',
             'muted',
         )
         desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -265,6 +270,10 @@ class OnboardingDialog(QDialog):
                 keys_row.addWidget(label('+', 'muted'))
         keys_row.addStretch()
         c_layout.addLayout(keys_row)
+        if self._needs_shortcut_setup:
+            c_layout.addWidget(
+                button('Show me how', self.shortcut_help_requested.emit, True), 0, Qt.AlignmentFlag.AlignCenter
+            )
 
         preview_box = QFrame(objectName='innerBox')
         pb_layout = QVBoxLayout(preview_box)

@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QEventLoop, QTimer, Qt, QPoint
@@ -116,7 +117,34 @@ class RedesignTests(unittest.TestCase):
         for i in range(5):
             window.navigation.button(i).click()
             self.assertEqual(window.pages.currentIndex(), i)
-        self.assertEqual(window.settings_pages.count(), 8)
+        self.assertEqual(window.settings_pages.count(), 9)
+
+    def test_help_links_open_the_guide(self):
+        from PySide6.QtWidgets import QPushButton
+        from voice_assistant.ui.help_links import SHORTCUT_GUIDE_URL
+
+        window = ControlCenter(Settings())
+        page = window.settings_pages.widget(window.sections.index('Help'))
+        with patch('voice_assistant.ui.control_center.QDesktopServices.openUrl', return_value=True) as opened:
+            for link in page.findChildren(QPushButton):
+                link.click()
+        urls = [call.args[0].toString() for call in opened.call_args_list]
+        self.assertEqual(len(urls), 4)
+        self.assertEqual(urls[0], SHORTCUT_GUIDE_URL)
+
+    def test_setup_guide_explains_wayland_shortcut(self):
+        from PySide6.QtWidgets import QPushButton
+        from voice_assistant.ui.onboarding import OnboardingDialog
+
+        for needed in (True, False):
+            guide = OnboardingDialog(needs_shortcut_setup=needed)
+            asked = []
+            guide.shortcut_help_requested.connect(lambda: asked.append(True))
+            links = [b for b in guide.findChildren(QPushButton) if b.text() == 'Show me how']
+            self.assertEqual(len(links), int(needed))
+            for link in links:
+                link.click()
+            self.assertEqual(len(asked), int(needed))
 
     def test_settings_tabs_and_full_row_toggle(self):
         window = ControlCenter(Settings())

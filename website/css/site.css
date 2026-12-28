@@ -170,6 +170,9 @@ details p{padding-bottom:1.5rem}
 .doc p,.doc .list{margin-top:.9rem}
 .doc .list{padding-left:1.25rem;max-width:66ch;display:grid;gap:.5rem}
 .doc .cmd{max-width:56rem}
+.doc .shot{margin:1rem 0 1.5rem;max-width:44rem}
+.doc .shot img{width:100%;border:1px solid var(--pale-line);border-radius:12px}
+.doc .shot figcaption{margin-top:.5rem;font-size:.95rem}
 
 @media (max-width:62rem){
 .pitch,.tour-head,.duo,.faq{grid-template-columns:minmax(0,1fr)}

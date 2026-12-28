@@ -282,9 +282,9 @@
 <p class="lede">For Ubuntu 22.04 or later on a 64-bit Intel or AMD PC. The package is in beta, and the speech model is included.</p>
 <ol class="steps">
 <li><h3>Download the package</h3><p>One file, 114 MB. It contains everything the app needs to start.</p><a class="button solid" href="https://github.com/Boobalamurugan/echo-echo/releases/latest/download/EchoEcho-linux-amd64.deb">Download for Ubuntu (.deb)</a></li>
-<li><h3>Install it</h3><p>Open a terminal and run these two lines. They ask for your password.</p><div class="cmd"><pre><code>cd ~/Downloads
+<li><h3>Install it</h3><p>Open a terminal and run these two lines. They ask for your password. Use <code>apt</code>, not <code>dpkg -i</code>, because <code>apt</code> also installs the system libraries the app needs.</p><div class="cmd"><pre><code>cd ~/Downloads
 sudo apt install ./EchoEcho-linux-amd64.deb</code></pre><button type="button" hidden>Copy</button></div></li>
-<li><h3>Open it and talk</h3><p>Start Echo Echo from your app menu. Press <strong>Ctrl+Alt+V</strong>, speak, and press it again. Recent Ubuntu versions use Wayland, where you <a href="install/#wayland">add the shortcut once</a> in your settings.</p></li>
+<li><h3>Open it and talk</h3><p>Start Echo Echo from your app menu. Press <strong>Ctrl+Alt+V</strong>, speak, and press it again. Recent Ubuntu versions use Wayland, where you add the shortcut once in your settings. <a href="install/#wayland">See the steps with screenshots</a>.</p></li>
 </ol>
 <div class="after"><a class="button" href="install/">Read the full guide</a><a class="button" href="install/#source">Install from source</a></div>
 </div>
