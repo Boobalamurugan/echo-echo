@@ -21,6 +21,7 @@ from voice_assistant.audio.recorder import AudioRecorder
 from voice_assistant.audio.storage import AudioStorage
 from voice_assistant.clipboard import ClipboardManager
 from voice_assistant.config import ConfigManager
+from voice_assistant.core.audio_engine import SoundSystemUnavailable
 from voice_assistant.hotkeys import HotkeyManager
 from voice_assistant.platform import get_platform
 from voice_assistant.ipc import CommandServer, COMMAND_SHOW, send_command
@@ -68,6 +69,8 @@ class ApplicationController(QObject):
         self._platform = get_platform()
         self._last_error = None
         self._runtime_message = ""
+        self._microphones_listed = False
+        self._sound_error = ""
         self._testing_microphone = False
         self._active_device = ""
         self._state = AppState.INITIALIZING
@@ -713,6 +716,22 @@ class ApplicationController(QObject):
 
     # ── Settings dialog ───────────────────────────────────────
 
+    def _list_microphones(self) -> None:
+        """Fill the microphone menus; retried on the next open if sound is not available yet."""
+        try:
+            self._settings_dialog.update_microphones(self._recorder.engine.list_devices())
+            self._microphones_listed = True
+            if self._sound_error and self._settings_dialog._error == self._sound_error:
+                self._clear_error()
+            self._sound_error = ""
+        except SoundSystemUnavailable as exc:
+            logger.warning("Sound system unavailable: %s", exc.__cause__)
+            self._sound_error = str(exc)
+            self._settings_dialog.mic_status.setText(self._sound_error)
+            self._settings_dialog.show_error(self._sound_error, "Sound is not available", self._sound_error)
+        except Exception:
+            self._settings_dialog.mic_status.setText("Microphone enumeration unavailable; check system sound settings.")
+
     @Slot()
     def _on_open_settings(self) -> None:
         """Open the settings dialog."""
@@ -722,10 +741,6 @@ class ApplicationController(QObject):
             if hasattr(self, '_installed_models'):
                 self._settings_dialog.update_installed_models(self._installed_models)
             self._settings_dialog.update_platform(self._platform.capabilities, self._hotkey.registered_shortcut, self._hotkey.error)
-            try:
-                self._settings_dialog.update_microphones(self._recorder.engine.list_devices())
-            except Exception:
-                self._settings_dialog.mic_status.setText("Microphone enumeration unavailable; check system sound settings.")
             self._settings_dialog.settings_changed.connect(self._on_settings_changed)
             self._settings_dialog.clear_vram_requested.connect(self._on_clear_vram)
             self._settings_dialog.reload_requested.connect(self._reload_model)
@@ -750,6 +765,8 @@ class ApplicationController(QObject):
                 self._settings_dialog.set_download_progress(0, 0)
         if self._last_error:
             self._settings_dialog.show_error(self._last_error)
+        if not self._microphones_listed:
+            self._list_microphones()
         self._refresh_ui()
         self._settings_dialog.show()
         self._settings_dialog.raise_()
@@ -973,6 +990,10 @@ class ApplicationController(QObject):
 
     def _retry(self):
         self._clear_error()
+        if self._settings_dialog and not self._microphones_listed:
+            self._list_microphones()
+            if self._sound_error:
+                return
         if self._state == AppState.MODEL_UNLOADED:
             self._on_open_settings()
             self._settings_dialog.open_models()

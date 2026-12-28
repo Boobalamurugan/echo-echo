@@ -2260,13 +2260,15 @@ class ControlCenter(QWidget):
         self._syncing = False
         self.show_error(message)
 
-    def show_error(self, message):
+    def show_error(self, message, title='Something went wrong', hint='Something went wrong. Retry or open Details.'):
         self._error = message
-        self.home_intro.setText('Something went wrong')
+        self._error_title = title
+        self._error_hint = hint
+        self.home_intro.setText(title)
         self.home_intro.setObjectName('errorHeading')
         self.home_intro.style().unpolish(self.home_intro)
         self.home_intro.style().polish(self.home_intro)
-        self.status.setText('Something went wrong. Retry or open Details.')
+        self.status.setText(self._error_hint)
         self.error_details_text.setText(message)
         self.details.setVisible(True)
         self.retry.setVisible(True)
@@ -2529,8 +2531,8 @@ class ControlCenter(QWidget):
             )
         )
         if getattr(self, '_error', ''):
-            self.home_intro.setText('Something went wrong')
-            self.status.setText('Something went wrong. Retry or open Details.')
+            self.home_intro.setText(self._error_title)
+            self.status.setText(self._error_hint)
         else:
             self.home_intro.setText(
                 {

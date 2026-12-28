@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Echo Echo opens and explains the problem when no sound system is running, instead of closing at startup
+
 ## 1.2.1
 
 - Help section in Settings with links to the install guide, shortcut steps and common fixes

@@ -60,6 +60,23 @@ class DesktopTests(unittest.TestCase):
             p.stop()
         self.temp.cleanup()
 
+    def test_missing_sound_system_is_shown_and_clears_after_retry(self):
+        from voice_assistant.core.audio_engine import SoundSystemUnavailable
+        view = self.c._settings_dialog
+        self.c._microphones_listed = False
+        with patch.object(self.c._recorder.engine, 'list_devices', side_effect=SoundSystemUnavailable('No sound')):
+            self.c._on_open_settings()
+            self.assertEqual(view._error, 'No sound')
+            self.assertEqual(view.home_intro.text(), 'Sound is not available')
+            self.assertEqual(view.status.text(), 'No sound')
+            self.assertEqual(view.mic_status.text(), 'No sound')
+            with patch.object(self.c, 'toggle_recording') as toggle:
+                self.c._retry()
+                toggle.assert_not_called()
+        self.c._on_open_settings()
+        self.assertEqual(view._error, '')
+        self.assertEqual(view.mic_status.text(), 'Ready to test')
+
     def test_device_switch_only_when_compatible_gpu_exists(self):
         from voice_assistant.core.hardware_manager import HardwareInfo
         view = self.c._settings_dialog

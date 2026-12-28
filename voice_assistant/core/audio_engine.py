@@ -3,24 +3,49 @@ from __future__ import annotations
 
 from threading import Lock
 import numpy as np
-import sounddevice as sd
+
+
+class SoundSystemUnavailable(RuntimeError):
+    """PortAudio cannot start. The message is safe to show to the user."""
+
+
+def _load_portaudio():
+    """Import sounddevice on first use: importing it connects to the sound server.
+
+    A failed import is not cached, so a later call works once sound is running.
+    """
+    try:
+        import sounddevice
+    except OSError as exc:
+        raise SoundSystemUnavailable(
+            "The PortAudio library is missing. Install libportaudio2, then try again.") from exc
+    except Exception as exc:
+        raise SoundSystemUnavailable(
+            "No sound system is running. Start PipeWire or PulseAudio, then try again.") from exc
+    return sounddevice
 
 
 class AudioEngine:
     def __init__(self, sample_rate: int = 16000, device: int | None = None,
-                 max_seconds: int = 300, backend=sd) -> None:
+                 max_seconds: int = 300, backend=None) -> None:
         if sample_rate != 16000:
             raise ValueError("Whisper capture requires 16000 Hz")
         self.sample_rate = sample_rate
         self.device = device
         self.max_samples = sample_rate * max_seconds
-        self.backend = backend
+        self._backend = backend
         self._lock = Lock()
         self._stream = None
         self._frames: list[np.ndarray] = []
         self._samples = 0
         self.level = 0.0
         self.error: str | None = None
+
+    @property
+    def backend(self):
+        if self._backend is None:
+            self._backend = _load_portaudio()
+        return self._backend
 
     def list_devices(self) -> list[tuple[int, str]]:
         return [(i, d['name']) for i, d in enumerate(self.backend.query_devices())
@@ -38,10 +63,11 @@ class AudioEngine:
         self.level = 0.0
         self.error = None
         stream = None
+        backend = self.backend
         try:
-            self.backend.check_input_settings(device=self.device, channels=1,
+            backend.check_input_settings(device=self.device, channels=1,
                 dtype='float32', samplerate=self.sample_rate)
-            stream = self.backend.InputStream(device=self.device, samplerate=self.sample_rate,
+            stream = backend.InputStream(device=self.device, samplerate=self.sample_rate,
                 channels=1, dtype='float32', blocksize=400, callback=self._callback,
                 finished_callback=self._finished)
             self._stream = stream

@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import Mock, patch
 import numpy as np
 
-from voice_assistant.core.audio_engine import AudioEngine
+from voice_assistant.core.audio_engine import AudioEngine, SoundSystemUnavailable
 from voice_assistant.core.hardware_manager import HardwareManager
 from voice_assistant.core.model_manager import ModelManager, ModelState, Cancelled
 from voice_assistant.core.transcription_engine import WhisperBackend
@@ -36,6 +36,29 @@ class AudioTests(unittest.TestCase):
         self.assertFalse(self.engine.is_recording)
         self.assertEqual(self.engine._frames, [])
         self.backend.InputStream.return_value.close.assert_called_once()
+
+    def test_sound_system_failure_is_explained_and_retried(self):
+        import builtins
+        real_import = builtins.__import__
+        failure = None
+
+        def fake_import(name, *args, **kwargs):
+            if name == 'sounddevice':
+                if failure:
+                    raise failure
+                return self.backend
+            return real_import(name, *args, **kwargs)
+
+        engine = AudioEngine()
+        with patch('builtins.__import__', fake_import):
+            for failure, text in ((RuntimeError('no server'), 'No sound system'), (OSError('no library'), 'libportaudio2')):
+                with self.assertRaisesRegex(SoundSystemUnavailable, text):
+                    engine.list_devices()
+                with self.assertRaisesRegex(SoundSystemUnavailable, text):
+                    engine.start()
+                self.assertFalse(engine.is_recording)
+            failure = None
+            self.assertEqual(engine.list_devices(), [(1, 'Mic')])
 
     def test_cancel_releases_buffers_and_duplicate_start_rejected(self):
         self.engine.start()
