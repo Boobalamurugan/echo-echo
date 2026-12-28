@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- Help section in Settings with links to the install guide, shortcut steps and common fixes
+- The setup guide explains the one-time shortcut setup on Wayland
+
 ## 1.2.0
 
 - Debian package for Ubuntu 22.04 and later (beta)

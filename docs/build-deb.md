@@ -49,7 +49,7 @@ models are bundled. GPU locks are shipped as small data files for later **opt-in
 See [architecture.md](architecture.md) for architecture and lock regeneration.
 
 The actual output path is printed by the build. The current package revision
-is `1.2.0-2`, defined by `DEBIAN_VERSION` in `scripts/package-deb.py`.
+is `1.2.1-1`, defined by `DEBIAN_VERSION` in `scripts/package-deb.py`.
 Never package an old `dist/echo-echo`.
 
 ## 2. Verify the exact artifact
